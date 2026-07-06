@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — Case Study · Sai Chintamani</title>
+<meta name="description" content="Lumina: a browser-native WebGL digital twin of Chandrayaan-2's Faustini Crater site, built for ISRO's Bharatiya Antariksh Hackathon 2026 — autonomous rover swarm, explainable AI orchestrator, real mission data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="wrap">
+
+  <div class="case-topbar">
+    <a href="index.html" class="back-link">← back to portfolio</a>
+    <div class="nav-logo mono"><span class="dot"></span>lumina — case study</div>
+  </div>
+
+  <section class="case-hero">
+    <div id="case3d" class="case-3d-mount"></div>
+    <div class="container">
+      <span class="badge">✦ ISRO Bharatiya Antariksh Hackathon 2026 · submitted &amp; deployed</span>
+      <h1 class="reveal in">Lumina</h1>
+      <p class="case-sub reveal in">A browser-native WebGL digital twin of Chandrayaan-2's South Polar target site — Faustini Crater, -85.46°S 30.12°E — simulating an autonomous rover swarm, an explainable AI decision layer, and real mission data, live in a browser tab.</p>
+
+      <div class="spec-grid reveal in">
+        <div class="spec-item"><b>64</b><span>autonomous rovers</span></div>
+        <div class="spec-item"><b>60</b><span>fps, client-side</span></div>
+        <div class="spec-item"><b>2.6s</b><span>Earth–Moon latency sim</span></div>
+        <div class="spec-item"><b>9</b><span>stage demo mode</span></div>
+        <div class="spec-item"><b>-85.46°</b><span>target latitude, Faustini</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container" style="margin-top: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 60px;">
+    <span class="eyebrow reveal">/architecture</span>
+    <h2 class="sec-title reveal">Tech Stack & Infrastructure</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;"><strong>Lumina</strong> is built on a modern, high-performance web stack. It uses <strong>Next.js 16</strong> and <strong>React 19</strong> for the core platform, styled with <strong>Tailwind CSS v4</strong>.</p>
+        <p class="sec-lead">The 3D Visualization Engine runs on <strong>Three.js</strong> via <strong>React Three Fiber</strong> and <strong>Drei</strong>, with animations orchestrated by <strong>Framer Motion</strong> and <strong>GSAP</strong>.</p>
+        <p class="sec-lead">The AI Intelligence Layer utilizes <strong>TensorFlow.js</strong> and <strong>ONNX Runtime</strong> directly in the browser, while Geospatial mapping handles Chandrayaan-2's data via <strong>Deck.gl</strong> and <strong>MapLibre</strong>. State is managed by <strong>Zustand</strong>, preventing prop-drilling across the massive 3D tree.</p>
+      </div>
+      <div class="deep-visual tilt" style="align-items: flex-start; justify-content: flex-start; padding: 30px;">
+         <div class="tags" style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span>
+            <span class="tag">Tailwind CSS v4</span><span class="tag">Three.js</span><span class="tag">React Three Fiber</span>
+            <span class="tag">TensorFlow.js</span><span class="tag">Deck.gl</span><span class="tag">Zustand</span>
+         </div>
+         <pre style="margin-top: 30px; font-family:'JetBrains Mono', monospace; font-size: 10px; color: var(--teal); background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(53,224,196,0.1); width: 100%; overflow-x: hidden; text-shadow: 0 0 5px rgba(53,224,196,0.5);">
+██╗     ██╗   ██╗███╗   ███╗██╗███╗   ██╗ █████╗ 
+██║     ██║   ██║████╗ ████║██║████╗  ██║██╔══██╗
+██║     ██║   ██║██╔████╔██║██║██╔██╗ ██║███████║
+██║     ██║   ██║██║╚██╔╝██║██║██║╚██╗██║██╔══██║
+███████╗╚██████╔╝██║ ╚═╝ ██║██║██║ ╚████║██║  ██║
+╚══════╝ ╚═════╝ ╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝
+         </pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/01 rover swarm</span>
+    <h2 class="sec-title reveal">64 rovers, no server, no shortcuts</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">Each rover runs Craig Reynolds' Boids algorithm — separation, alignment, cohesion — computed entirely client-side and rendered through a single InstancedMesh call, holding 60 FPS with zero server-side pre-computation.</p>
+        <p class="sec-lead">The simulation below is the same three rules, running live in this page over a small 2D flock instead of 64 3D rovers. Move your mouse into the box — it becomes a repulsion point, same as an obstacle would in the real simulation.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <canvas id="boidsCanvas" class="boids-canvas"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/02 explainable AI orchestrator</span>
+    <h2 class="sec-title reveal">A decision layer that shows its work</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">The orchestrator watches telemetry thresholds — thermal, battery, solar — and instead of emitting a black-box command, it produces a structured reasoning card: the assumption it made, the evidence behind it, and an explicit confidence score. This card is what the mission-control UI actually renders.</p>
+        <p class="sec-lead">Cycling live on the right, the same way it does during a real threshold breach in the simulation.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div class="reasoning-card" id="reasoningCard">
+          <div class="rc-row"><span class="rc-label">Assumption</span><span class="rc-val" id="rc-assumption">Battery load trending above nominal</span></div>
+          <div class="rc-row"><span class="rc-label">Evidence</span><span class="rc-val" id="rc-evidence">Solar input −18% vs. 10-min baseline</span></div>
+          <div class="rc-row"><span class="rc-label">Action</span><span class="rc-val" id="rc-action">Reduce swarm pace, prioritize charging</span></div>
+          <div class="rc-row" style="flex-direction:column; align-items:stretch;">
+            <span class="rc-label">Confidence</span>
+            <div class="conf-meter"><div class="fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/03 comms latency</span>
+    <h2 class="sec-title reveal">A 2.6-second round trip, simulated honestly</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">Commands don't arrive instantly. Every uplink and downlink is buffered and queued behind a physics-accurate 2.6-second Earth–Moon communication delay, so the mission-control interface behaves like it would on the real thing — not like a local dev server.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div style="width:100%;">
+          <div class="latency-big">
+            <div class="planet earth-p"></div>
+            <div class="track"><div class="pulse"></div></div>
+            <div class="planet moon-p"></div>
+          </div>
+          <div class="latency-tag">↻ 2.6s simulated round trip, buffered command queue</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/04 volumetric science workspace</span>
+    <h2 class="sec-title reveal">Real Chandrayaan-2 data, not placeholder numbers</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">An X-ray fluorescence spectrometer simulation runs over Chandrayaan-2's DFSAR (sub-surface radar) and CLASS (elemental composition) datasets, alongside a NavCam first-person computer-vision HUD with simulated ML bounding-box hazard detection.</p>
+        <p class="sec-lead">A 9-stage scripted Demonstration Mode walks a live audience through all of it, backed by a Mission Control dashboard, a Command Palette (Ctrl+K), and a time-travel telemetry Replay Engine.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div class="spec-bars-big">
+          <div class="bar" style="height:60px; animation-delay:0s;"></div>
+          <div class="bar" style="height:140px; animation-delay:.15s;"></div>
+          <div class="bar" style="height:90px; animation-delay:.3s;"></div>
+          <div class="bar" style="height:170px; animation-delay:.45s;"></div>
+          <div class="bar" style="height:75px; animation-delay:.6s;"></div>
+          <div class="bar" style="height:120px; animation-delay:.75s;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-footer-cta container">
+    <h3 class="reveal">That's Lumina.</h3>
+    <p class="sec-lead reveal" style="margin-left:auto; margin-right:auto;">Built and deployed with team "Dark Space" for ISRO's Bharatiya Antariksh Hackathon 2026 — Next.js, React Three Fiber / Three.js, TypeScript, Zustand, Framer Motion.</p>
+    <a href="index.html#projects" class="case-link">← back to the other four projects</a>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="common.js?v=4.0" defer></script>
+
+<script>
+/* ---------- Case-page 3D moon (bigger, with orbiting rover) ---------- */
+(function(){
+  const mount = document.getElementById('case3d');
+  if(!mount || typeof THREE === 'undefined') return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const w = mount.clientWidth || window.innerWidth, h = mount.clientHeight || window.innerHeight;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, w/h, 0.1, 100);
+  camera.position.set(0, 0.6, 7.5);
+  const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  mount.appendChild(renderer.domElement);
+
+  const moon = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.1, 3),
+    new THREE.MeshStandardMaterial({ color:0x9296b4, wireframe:true, transparent:true, opacity:0.45 })
+  );
+  scene.add(moon);
+  scene.add(new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.02, 1),
+    new THREE.MeshBasicMaterial({ color:0x8b7bff, wireframe:true, transparent:true, opacity:0.14 })
+  ));
+
+  const rover = new THREE.Mesh(
+    new THREE.SphereGeometry(0.06, 10, 10),
+    new THREE.MeshBasicMaterial({ color:0x35e0c4 })
+  );
+  scene.add(rover);
+
+  const light = new THREE.PointLight(0xffffff, 1.3);
+  light.position.set(5,4,6);
+  scene.add(light);
+  scene.add(new THREE.AmbientLight(0x8b7bff, 0.45));
+
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', e=>{
+    mx = (e.clientX/window.innerWidth - 0.5);
+    my = (e.clientY/window.innerHeight - 0.5);
+  });
+
+  function resize(){
+    const nw = mount.clientWidth || window.innerWidth, nh = mount.clientHeight || window.innerHeight;
+    camera.aspect = nw/nh; camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  }
+  window.addEventListener('resize', resize);
+
+  let t = 0;
+  function animate(){
+    t += 0.01;
+    moon.rotation.y += reduced ? 0 : 0.0022;
+    moon.rotation.x += reduced ? 0 : 0.0004;
+    rover.position.set(Math.cos(t*0.9)*2.25, Math.sin(t*1.3)*0.5, Math.sin(t*0.9)*2.25);
+    camera.position.x += (mx*1.2 - camera.position.x) * 0.03;
+    camera.position.y += (0.6 - my*1.0 - camera.position.y) * 0.03;
+    camera.lookAt(0,0,0);
+    renderer.render(scene, camera);
+    if(!reduced) requestAnimationFrame(animate);
+  }
+  animate();
+  if(reduced){ renderer.render(scene, camera); }
+})();
+
+/* ---------- Real boids simulation, mouse-interactive ---------- */
+(function(){
+  const canvas = document.getElementById('boidsCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize(){
+    const r = canvas.getBoundingClientRect();
+    canvas.width = r.width; canvas.height = r.height;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const N = 34;
+  const boids = [];
+  for(let i=0;i<N;i++){
+    boids.push({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      vx: (Math.random()-0.5)*1.4, vy: (Math.random()-0.5)*1.4
+    });
+  }
+
+  let mouse = null;
+  canvas.addEventListener('mousemove', e=>{
+    const r = canvas.getBoundingClientRect();
+    mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+  });
+  canvas.addEventListener('mouseleave', ()=> mouse = null);
+
+  const PERCEPTION = 46, SEP_D = 20, MAXSPD = 2.1;
+
+  function step(){
+    for(const b of boids){
+      let sepX=0, sepY=0, aliX=0, aliY=0, cohX=0, cohY=0, count=0;
+      for(const o of boids){
+        if(o===b) continue;
+        const dx=o.x-b.x, dy=o.y-b.y, d=Math.hypot(dx,dy);
+        if(d < PERCEPTION && d > 0){
+          count++;
+          aliX += o.vx; aliY += o.vy;
+          cohX += o.x; cohY += o.y;
+          if(d < SEP_D){ sepX -= dx/d; sepY -= dy/d; }
+        }
+      }
+      if(count>0){
+        aliX/=count; aliY/=count;
+        cohX = cohX/count - b.x; cohY = cohY/count - b.y;
+        b.vx += aliX*0.02 + cohX*0.0012 + sepX*0.06;
+        b.vy += aliY*0.02 + cohY*0.0012 + sepY*0.06;
+      }
+      if(mouse){
+        const dx = b.x-mouse.x, dy=b.y-mouse.y, d=Math.hypot(dx,dy);
+        if(d < 70 && d > 0){ b.vx += (dx/d)*0.35; b.vy += (dy/d)*0.35; }
+      }
+      const spd = Math.hypot(b.vx,b.vy);
+      if(spd > MAXSPD){ b.vx = b.vx/spd*MAXSPD; b.vy = b.vy/spd*MAXSPD; }
+      b.x += b.vx; b.y += b.vy;
+      if(b.x < 0) b.x = canvas.width; if(b.x > canvas.width) b.x = 0;
+      if(b.y < 0) b.y = canvas.height; if(b.y > canvas.height) b.y = 0;
+    }
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = 'rgba(139,123,255,0.06)';
+    for(const b of boids){
+      for(const o of boids){
+        const d = Math.hypot(o.x-b.x, o.y-b.y);
+        if(d < 34){
+          ctx.strokeStyle = 'rgba(139,123,255,0.12)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(b.x,b.y); ctx.lineTo(o.x,o.y); ctx.stroke();
+        }
+      }
+    }
+    for(const b of boids){
+      const angle = Math.atan2(b.vy, b.vx);
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(5,0); ctx.lineTo(-4,3); ctx.lineTo(-4,-3); ctx.closePath();
+      ctx.fillStyle = '#35e0c4';
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function loop(){
+    step(); draw();
+    if(!reduced) requestAnimationFrame(loop);
+  }
+  if(reduced){ draw(); } else { loop(); }
+})();
+
+/* ---------- Cycling reasoning card ---------- */
+(function(){
+  const states = [
+    { a:"Battery load trending above nominal", e:"Solar input −18% vs. 10-min baseline", act:"Reduce swarm pace, prioritize charging" },
+    { a:"Thermal reading approaching upper bound", e:"Surface-facing sensor +6°C over 4 cycles", act:"Reroute swarm to shaded crater wall" },
+    { a:"Uplink queue backing up", e:"3 commands pending past 2.6s latency window", act:"Batch next command set, hold non-critical tasks" }
+  ];
+  const aEl = document.getElementById('rc-assumption');
+  const eEl = document.getElementById('rc-evidence');
+  const actEl = document.getElementById('rc-action');
+  if(!aEl) return;
+  let i = 0;
+  setInterval(()=>{
+    i = (i+1) % states.length;
+    aEl.style.opacity = 0; eEl.style.opacity = 0; actEl.style.opacity = 0;
+    setTimeout(()=>{
+      aEl.textContent = states[i].a;
+      eEl.textContent = states[i].e;
+      actEl.textContent = states[i].act;
+      aEl.style.transition = eEl.style.transition = actEl.style.transition = 'opacity .4s';
+      aEl.style.opacity = 1; eEl.style.opacity = 1; actEl.style.opacity = 1;
+    }, 350);
+  }, 4000);
+})();
+</script>
+
+</body>
+</html>

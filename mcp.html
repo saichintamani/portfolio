@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAI Roadmap MCP — Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5.0">
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="wrap">
+
+  <div class="case-topbar">
+    <a href="index.html" class="back-link">← back to portfolio</a>
+    <div class="nav-logo mono"><span class="dot"></span>sai-roadmap-mcp — case study</div>
+  </div>
+
+  <section class="case-hero">
+    <div id="mcp3d" class="case-3d-mount"></div>
+    <div class="container">
+      <span class="badge">✦ Model Context Protocol Server · Claude Desktop</span>
+      <h1 class="reveal in">SAI Roadmap MCP</h1>
+      <p class="case-sub reveal in">An intelligent portfolio and semantic search engine, exposed as callable LLM tools. Built entirely from scratch—bypassing off-the-shelf vector databases and embedding APIs to prove a deep understanding of latent space mathematics.</p>
+
+      <div class="spec-grid reveal in">
+        <div class="spec-item"><b>0</b><span>pretrained models</span></div>
+        <div class="spec-item"><b>0.60</b><span>mean precision@1</span></div>
+        <div class="spec-item"><b>5</b><span>callable MCP tools</span></div>
+        <div class="spec-item"><b>147</b><span>PMI bigrams processed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container" style="margin-top: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 60px;">
+    <span class="eyebrow reveal">/architecture</span>
+    <h2 class="sec-title reveal">Tech Stack & Infrastructure</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;"><strong>SAI Roadmap MCP</strong> utilizes a hybrid <strong>Node.js / Python</strong> architecture. A Node.js <code>StdioServerTransport</code> receives JSON-RPC commands from Claude Desktop, parses them using <strong>Zod</strong> schemas, and orchestrates a high-performance Python machine learning subprocess.</p>
+        <p class="sec-lead">The Python subprocess handles the heavy computation, executing manual <strong>TF-IDF weighting</strong>, <strong>PMI Bigram generation</strong>, and <strong>Truncated SVD (LSA)</strong> entirely via <strong>NumPy</strong> without any black-box libraries like scikit-learn or LangChain.</p>
+      </div>
+      <div class="deep-visual tilt" style="align-items: flex-start; justify-content: flex-start; padding: 30px;">
+         <div class="tags" style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">NumPy</span>
+            <span class="tag">Model Context Protocol</span><span class="tag">Zod</span><span class="tag">NLTK</span>
+         </div>
+         <pre style="margin-top: 30px; font-family:'JetBrains Mono', monospace; font-size: 11px; color: var(--violet); background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(139,123,255,0.1); width: 100%; overflow-x: hidden; text-shadow: 0 0 5px rgba(139,123,255,0.5);">
+{
+  "jsonrpc": "2.0",
+  "method": "tools/call",
+  "params": {
+    "name": "semantic_search",
+    "arguments": { "query": "machine learning" }
+  },
+  "id": 1
+}
+         </pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/01 the engine</span>
+    <h2 class="sec-title reveal">A Search Engine, built from scratch</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">Instead of throwing text at an OpenAI embeddings endpoint and stuffing it into Pinecone, I engineered the entire pipeline manually. The system tokenizes, stems, and computes TF-IDF weights, before using <code>numpy.linalg.svd</code> to compress the term-document matrix into a semantic latent space.</p>
+        <p class="sec-lead">To handle domain-specific phrases like "machine learning", I implemented Pointwise Mutual Information (PMI) bigram detection to statistically bind tokens before vectorization.</p>
+      </div>
+      <div class="deep-visual tilt">
+         <div id="mcp-engine-viz" style="width: 100%; height: 300px; background: rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); overflow:hidden;"></div>
+      </div>
+    </div>
+  </section>
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/02 the nlp pipeline</span>
+    <h2 class="sec-title reveal">Dynamic Bigram Generation (PMI)</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">To preserve context in technical queries, standard tokenization is not enough. If "machine" and "learning" are split, their combined semantic value is lost. I implemented a custom Pointwise Mutual Information (PMI) scanner that statistically binds highly correlated adjacent tokens into single terms (e.g., <code>machine_learning</code>) dynamically before vectorization.</p>
+        <p class="sec-lead">This is the exact same mathematical foundation used by the original <code>word2phrase</code> tool in word2vec, executed natively in Python using a custom sliding window algorithm across the 51-sentence portfolio corpus.</p>
+      </div>
+      <div class="deep-visual tilt">
+         <div id="mcp-nlp-viz" style="width: 100%; height: 300px; background: rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); overflow:hidden; position: relative;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/03 rigorous evaluation</span>
+    <h2 class="sec-title reveal">Empirical Precision@k Validation</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">A semantic search engine is only as good as its retrieval accuracy. Rather than blindly trusting the embeddings, I built a dedicated evaluation harness (<code>eval.py</code>) to test the Truncated SVD engine against labeled edge-case queries.</p>
+        <p class="sec-lead">The engine achieved a <strong>Mean Precision@1 of 0.60</strong> on difficult technical queries. Every failure mode—such as cross-domain collisions—is transparently documented and logged, proving that the math works reliably in production.</p>
+      </div>
+      <div class="deep-visual tilt">
+         <div id="mcp-eval-viz" style="width: 100%; height: 300px; background: rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); overflow:hidden; position: relative;"></div>
+      </div>
+    </div>
+  </section>
+  <div class="case-footer-cta container">
+    <h3 class="reveal">That's SAI Roadmap MCP.</h3>
+    <p class="sec-lead reveal" style="margin-left:auto; margin-right:auto;">An architecture that doesn't just proxy APIs, but understands the mathematics underneath.</p>
+    <a href="index.html#projects" class="case-link">← back to portfolio</a>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="common.js?v=6.0" defer></script>
+<script src="mcp.js?v=6.0" defer></script>
+
+</body>
+</html>
