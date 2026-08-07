@@ -1882,6 +1882,10 @@ document.addEventListener('keydown', (e) => {
         if(isHovering) {
           p.vx += (localMouseX - p.x) * 0.0035;
           p.vy += (localMouseY - p.y) * 0.0035;
+        } else {
+          // Continuous beautiful drift
+          p.vx += Math.sin(Date.now() * 0.001 + p.size) * 0.02;
+          p.vy += Math.cos(Date.now() * 0.001 + p.size) * 0.02;
         }
         p.vx *= 0.95; p.vy *= 0.95;
         p.x += p.vx + (Math.random()-0.5)*0.5;
