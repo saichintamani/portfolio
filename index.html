@@ -80,12 +80,12 @@
     
     <div id="hero-portrait" class="hero-portrait-mount">
       <div class="portrait-3d-scene">
-        <div class="portrait-glow"></div>
-        <div class="portrait-ring"></div>
-        <div class="portrait-image-layer">
+        <canvas id="portrait-swarm" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; transform: translateZ(-10px);"></canvas>
+        <div class="portrait-image-layer" style="z-index: 2;">
           <img src="portrait.jpg" alt="Sai Chintamani Portrait" />
+          <div class="portrait-scanlines"></div>
         </div>
-        <div class="portrait-lighting"></div>
+        <div class="portrait-lighting" style="z-index: 3;"></div>
       </div>
     </div>
 

@@ -1747,6 +1747,7 @@ document.addEventListener('keydown', (e) => {
   if(!mount) return;
   const scene = mount.querySelector('.portrait-3d-scene');
   const lighting = mount.querySelector('.portrait-lighting');
+  const swarmCanvas = document.getElementById('portrait-swarm');
   if(!scene) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1755,6 +1756,7 @@ document.addEventListener('keydown', (e) => {
   let targetX = 0, targetY = 0;
   let currentX = 0, currentY = 0;
   let isHovering = false;
+  let localMouseX = 240, localMouseY = 240;
 
   mount.addEventListener('mousemove', (e) => {
     isHovering = true;
@@ -1762,6 +1764,8 @@ document.addEventListener('keydown', (e) => {
     const rect = mount.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+    localMouseX = x;
+    localMouseY = y;
     
     const xNorm = (x / rect.width) * 2 - 1;
     const yNorm = (y / rect.height) * 2 - 1;
@@ -1787,6 +1791,60 @@ document.addEventListener('keydown', (e) => {
     }
   });
 
+  mount.addEventListener('click', () => {
+    mount.classList.add('is-glitching');
+    setTimeout(() => mount.classList.remove('is-glitching'), 250);
+
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext && !reduced) {
+      try {
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.05, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.1);
+      } catch(e) {}
+    }
+
+    const body = document.getElementById('termBody');
+    if(!body) return;
+    const row = document.createElement('div');
+    row.className = 'term-line';
+    row.style.marginTop = '10px';
+    row.innerHTML = `<span class="prompt">$ </span><span class="cmd"></span>`;
+    body.appendChild(row);
+    
+    const cmdSpan = row.querySelector('.cmd');
+    let text = "fetch --target=avatar";
+    let i = 0;
+    function step() {
+      cmdSpan.textContent = text.slice(0, i);
+      i++;
+      if(i <= text.length) { setTimeout(step, 40); }
+      else {
+        const outRow = document.createElement('div');
+        outRow.className = 'term-line term-out';
+        body.appendChild(outRow);
+        let outText = "Biometric scan complete. Access granted.";
+        let j = 0;
+        function stepOut() {
+          outRow.textContent = outText.slice(0, j);
+          j++;
+          if(j <= outText.length) setTimeout(stepOut, 15);
+        }
+        setTimeout(stepOut, 200);
+      }
+    }
+    step();
+  });
+
   function lerp(start, end, factor) {
     return start + (end - start) * factor;
   }
@@ -1804,6 +1862,38 @@ document.addEventListener('keydown', (e) => {
     
     requestAnimationFrame(update);
   }
-  
   update();
+
+  if(swarmCanvas && !reduced) {
+    const ctx = swarmCanvas.getContext('2d');
+    let w = 480, h = 480;
+    swarmCanvas.width = w;
+    swarmCanvas.height = h;
+    const particles = Array.from({length: 40}, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random()-0.5)*2, vy: (Math.random()-0.5)*2,
+      size: Math.random()*1.5 + 0.5
+    }));
+
+    function renderSwarm() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.5)';
+      particles.forEach(p => {
+        if(isHovering) {
+          p.vx += (localMouseX - p.x) * 0.0015;
+          p.vy += (localMouseY - p.y) * 0.0015;
+        }
+        p.vx *= 0.95; p.vy *= 0.95;
+        p.x += p.vx + (Math.random()-0.5)*0.5;
+        p.y += p.vy + (Math.random()-0.5)*0.5;
+        if(p.x < 0) p.x = w; if(p.x > w) p.x = 0;
+        if(p.y < 0) p.y = h; if(p.y > h) p.y = 0;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+        ctx.fill();
+      });
+      requestAnimationFrame(renderSwarm);
+    }
+    renderSwarm();
+  }
 })();
