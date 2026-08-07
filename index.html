@@ -100,11 +100,10 @@
     </div>
 
     <h1 class="hero-title">I build the whole stack — <br><span class="accent">from the interface down to the retrieval math underneath it.</span></h1>
-    <p class="hero-sub">Five shipped systems, from a hand-rolled retrieval engine to a browser-native lunar mission simulation. Scroll down — the search bar near the bottom runs on an algorithm I wrote myself, live, on real sentences from this page.</p>
+    <p class="hero-sub">Six shipped systems, from a hand-rolled retrieval engine to a browser-native lunar mission simulation. Scroll down — the search bar near the bottom runs on an algorithm I wrote myself, live, on real sentences from this page.</p>
 
     <div class="stat-row">
-      <div class="stat"><b>8.72</b><span>CGPA / 10</span></div>
-      <div class="stat"><b>5</b><span>projects shipped</span></div>
+      <div class="stat"><b>6</b><span>projects shipped</span></div>
       <div class="stat"><b>64</b><span>rover swarm, simulated live in Lumina</span></div>
       <div class="stat"><b>0.60</b><span>precision@1, sai-roadmap-mcp eval</span></div>
       <div class="stat"><b>0</b><span>pretrained models in sai-roadmap-mcp</span></div>
@@ -169,7 +168,7 @@
   <section id="projects" class="container">
     <span class="eyebrow reveal">/projects</span>
     <h2 class="sec-title reveal">Build log</h2>
-    <p class="sec-lead reveal">Five shipped systems. Lumina leads because it's the newest and the most ambitious build this year — each card below has its own small live visualization of what the system actually does under the hood.</p>
+    <p class="sec-lead reveal">Six shipped systems. Lumina and AEOS lead because they are the newest and most ambitious builds — each card below has its own small live visualization of what the system actually does under the hood.</p>
 
     <div class="headline-card reveal tilt">
       <img src="https://raw.githubusercontent.com/saichintamani/Lumina-/main/public/lumina_logo.png" class="watermark-logo" alt="" style="transform: rotate(0deg); opacity: 0.08; height: 90%; bottom:0;">
@@ -226,6 +225,35 @@
     </div>
 
     <div class="build-log">
+
+      <!-- AEOS Spotlight Project -->
+      <div class="spotlight-card reveal tilt">
+        <img src="https://raw.githubusercontent.com/saichintamani/AEOS/main/docs/assets/aeos-logo.svg" class="watermark-logo" alt="" style="transform: rotate(90deg); opacity: 0.15; height: 160%; right: -20%; bottom: -30%; filter: none;">
+        <div class="spotlight-header">
+           <span class="status shipped glow">Production Runtime</span>
+           <h2>AEOS</h2>
+           <p class="tagline">An Autonomous Execution & Orchestration System for intelligent organizations.</p>
+        </div>
+        <div class="spotlight-body">
+           <div id="aeos-3d" class="spotlight-viz" style="cursor: pointer; background: rgba(0,0,0,0.4); border: 1px solid rgba(139,92,246,0.2);">
+             <!-- Three.js AEOS HyperKernel will mount here -->
+           </div>
+           <div class="spotlight-content">
+             <p class="spotlight-desc">
+                A highly advanced, FastAPI-based distributed runtime that dispatches work to specialized agents through a governed <strong>HyperKernel</strong>. Includes a self-contained RAG knowledge engine, an ML pipeline, and a real distributed layer.
+             </p>
+             <ul class="feature-list">
+               <li><strong>Distributed Architecture:</strong> Real Raft consensus (77-95ms failover) with WAL persistence, cross-process gRPC transport, and fail-closed ES256 signed-token federation.</li>
+               <li><strong>HyperKernel Governance:</strong> 6-phase boot sequence (registry, policy, scheduler, health, bus, metrics) that gates all agent execution.</li>
+               <li><strong>Cloud Infrastructure:</strong> Provisioned via Terraform (112 resources) on AWS EKS, secured by Helm, Istio mTLS, and OPA policies.</li>
+               <li><strong>Execution Engine:</strong> Topological DAG executor with a 15-stage pipeline, automatic checkpoints, and deterministic replay capabilities.</li>
+             </ul>
+             <div class="tags"><span class="tag">FastAPI</span><span class="tag">Raft</span><span class="tag">gRPC</span><span class="tag">Terraform</span><span class="tag">AWS EKS</span></div>
+             <a href="aeos.html" class="case-study-btn">Read Deep Research Case Study →</a>
+             <a href="https://github.com/saichintamani/AEOS" target="_blank" class="github-link">View Source Code →</a>
+           </div>
+        </div>
+      </div>
 
       <!-- Spotlight Project -->
       <div class="spotlight-card reveal tilt">
@@ -290,7 +318,7 @@
           MEDIREACH
         </div>
         <div style="position: relative; z-index: 1;">
-          <div class="proj-num mono">03</div>
+          <div class="proj-num mono">04</div>
           <div class="viz-stage" id="medireach-stage" style="width: 100%; height: 300px; position: relative;"></div>
         </div>
         <div style="position: relative; z-index: 1;">
@@ -350,7 +378,7 @@
           PREPMIND
         </div>
         <div style="position: relative; z-index: 1;">
-          <div class="proj-num mono">04</div>
+          <div class="proj-num mono">05</div>
           <div class="viz-stage" id="prepmind-stage" style="width: 100%; height: 300px; position: relative;"></div>
         </div>
         <div style="position: relative; z-index: 1;">
@@ -381,7 +409,7 @@
           SAMVAAD
         </div>
         <div style="position: relative; z-index: 1;">
-          <div class="proj-num mono">05</div>
+          <div class="proj-num mono">06</div>
           <div class="viz-stage" id="samvaad-stage" style="width: 100%; height: 300px; position: relative;"></div>
         </div>
         <div style="position: relative; z-index: 1;">

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEOS — Case Study · Sai Chintamani</title>
+<meta name="description" content="AEOS: a production-grade runtime for orchestrating, governing, and certifying multi-agent AI systems — distributed Raft consensus, gRPC transport, ES256 signed-token federation, cloud-deployable via Terraform/EKS/Helm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5.0">
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="wrap">
+
+  <div class="case-topbar">
+    <a href="index.html" class="back-link">← back to portfolio</a>
+    <div class="nav-logo mono"><span class="dot"></span>aeos — case study</div>
+  </div>
+
+  <section class="case-hero">
+    <div id="aeos-case3d" class="case-3d-mount"></div>
+    <div class="container">
+      <span class="badge">✦ Production-Grade Multi-Agent Runtime · MIT Licensed · Phase 14</span>
+      <h1 class="reveal in">AEOS</h1>
+      <p class="case-sub reveal in">Autonomous Execution & Orchestration System — a FastAPI-based runtime that dispatches work to specialized agents through a governed HyperKernel, with distributed Raft consensus, gRPC transport, ES256 signed-token federation, and cloud deployment via Terraform/EKS/Helm.</p>
+
+      <div class="spec-grid reveal in">
+        <div class="spec-item"><b>933+</b><span>tests passing</span></div>
+        <div class="spec-item"><b>6</b><span>cognitive agents</span></div>
+        <div class="spec-item"><b>77–95ms</b><span>Raft failover</span></div>
+        <div class="spec-item"><b>112</b><span>Terraform resources</span></div>
+        <div class="spec-item"><b>14</b><span>phases completed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container" style="margin-top: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 60px;">
+    <span class="eyebrow reveal">/architecture</span>
+    <h2 class="sec-title reveal">Tech Stack & Infrastructure</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;"><strong>AEOS</strong> is built on <strong>FastAPI 0.115+</strong> with <strong>Python 3.11+</strong>. The HyperKernel boots in 6 phases — service registry, policy engine, scheduler, health manager, event bus, and metrics — governing all execution.</p>
+        <p class="sec-lead">The distributed layer runs <strong>Raft consensus</strong> with WAL persistence, <strong>gRPC</strong> cross-process transport, and <strong>ES256 signed-token</strong> fail-closed governance. Federation uses JWKS trust with signed evidence chains — no shared secrets, no private-key transfer.</p>
+        <p class="sec-lead">Cloud deployment is powered by <strong>Terraform</strong> (112 resources), <strong>EKS</strong>, <strong>Helm</strong>, <strong>Istio mTLS</strong>, and <strong>OPA</strong> policy enforcement — with DR runbooks and a structural honesty gate that prevents a dev workstation from self-certifying.</p>
+      </div>
+      <div class="deep-visual tilt" style="align-items: flex-start; justify-content: flex-start; padding: 30px;">
+         <div class="tags" style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span class="tag">Python 3.11+</span><span class="tag">FastAPI</span><span class="tag">Raft Consensus</span>
+            <span class="tag">gRPC</span><span class="tag">ES256</span><span class="tag">Terraform</span>
+            <span class="tag">EKS</span><span class="tag">Helm</span><span class="tag">Istio mTLS</span><span class="tag">OPA</span>
+         </div>
+         <pre style="margin-top: 30px; font-family:'JetBrains Mono', monospace; font-size: 10px; color: #8b5cf6; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(139,92,246,0.1); width: 100%; overflow-x: hidden; text-shadow: 0 0 5px rgba(139,92,246,0.5);">
+ █████╗ ███████╗ ██████╗ ███████╗
+██╔══██╗██╔════╝██╔═══██╗██╔════╝
+███████║█████╗  ██║   ██║███████╗
+██╔══██║██╔══╝  ██║   ██║╚════██║
+██║  ██║███████╗╚██████╔╝███████║
+╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚══════╝
+         </pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/01 hyperkernel</span>
+    <h2 class="sec-title reveal">A governed brain, not a dumb dispatcher</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">The HyperKernel is the central nervous system: a 6-phase boot sequence that initializes a service registry, policy engine, scheduler, health manager, event bus, and metrics collector before any agent can execute.</p>
+        <p class="sec-lead">Every request passes through a governance gate — if the policy engine rejects it, no agent sees it. The execution engine compiles tasks into a DAG (directed acyclic graph), executes nodes topologically, checkpoints after each node, and records a traceable graph of every run that can be replayed.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div id="aeos-kernel-viz" style="width: 100%; height: 300px; background: rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(139,92,246,0.15); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 8px; width: 85%; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+            <div class="aeos-boot-line" style="color: #8b5cf6; opacity:0; animation: aeosBootFade 0.4s 0.2s forwards;">▸ [BOOT 1/6] Service Registry ... <span style="color:#10b981">initialized</span></div>
+            <div class="aeos-boot-line" style="color: #8b5cf6; opacity:0; animation: aeosBootFade 0.4s 0.6s forwards;">▸ [BOOT 2/6] Policy Engine ... <span style="color:#10b981">fail-closed</span></div>
+            <div class="aeos-boot-line" style="color: #8b5cf6; opacity:0; animation: aeosBootFade 0.4s 1.0s forwards;">▸ [BOOT 3/6] Scheduler ... <span style="color:#10b981">ready</span></div>
+            <div class="aeos-boot-line" style="color: #8b5cf6; opacity:0; animation: aeosBootFade 0.4s 1.4s forwards;">▸ [BOOT 4/6] Health Manager ... <span style="color:#10b981">watching</span></div>
+            <div class="aeos-boot-line" style="color: #8b5cf6; opacity:0; animation: aeosBootFade 0.4s 1.8s forwards;">▸ [BOOT 5/6] Event Bus ... <span style="color:#10b981">connected</span></div>
+            <div class="aeos-boot-line" style="color: #8b5cf6; opacity:0; animation: aeosBootFade 0.4s 2.2s forwards;">▸ [BOOT 6/6] Metrics Collector ... <span style="color:#10b981">prometheus /metrics</span></div>
+            <div class="aeos-boot-line" style="color: #22d3ee; opacity:0; animation: aeosBootFade 0.4s 2.8s forwards; margin-top: 12px; font-weight: 600;">✓ HyperKernel online — 6 agents dispatched, governance gate active</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/02 distributed runtime</span>
+    <h2 class="sec-title reveal">Raft consensus, gRPC transport, federation with proof</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">AEOS runs a real distributed runtime — not a simulated one. Raft consensus is WAL-persisted with measured 77–95 ms failover. Cross-process communication runs over gRPC. The governance layer is fail-closed: ES256 signed tokens, where invalid anything gets rejected.</p>
+        <p class="sec-lead">Federation lets Cluster A dispatch tasks to Cluster B using B-issued tokens. B signs execution evidence with its private key, A verifies against B's published JWKS — no shared secrets, no private-key transfer. Every result carries a verifiable evidence chain.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div style="width:100%; padding: 20px;">
+          <div id="aeos-federation-viz" style="display: flex; align-items: center; justify-content: center; gap: 30px; height: 200px;">
+            <div style="width: 120px; height: 120px; border: 2px solid #8b5cf6; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(139,92,246,0.08); position: relative;">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b5cf6; font-weight: 600;">Cluster A</div>
+              <div style="font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 4px;">Leader</div>
+              <div class="aeos-cluster-pulse" style="position: absolute; inset: -4px; border: 1px solid rgba(139,92,246,0.3); border-radius: 14px; animation: aeosPulse 2s ease-in-out infinite;"></div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+              <div style="width: 100%; height: 2px; background: linear-gradient(90deg, #8b5cf6, #22d3ee); position: relative; overflow: hidden;">
+                <div style="position: absolute; width: 20px; height: 2px; background: #fff; animation: aeosBeam 2s linear infinite;"></div>
+              </div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.3);">ES256 signed token → verify JWKS</div>
+              <div style="width: 100%; height: 2px; background: linear-gradient(270deg, #8b5cf6, #10b981); position: relative; overflow: hidden;">
+                <div style="position: absolute; right: 0; width: 20px; height: 2px; background: #fff; animation: aeosBeamReverse 2s linear infinite;"></div>
+              </div>
+            </div>
+            <div style="width: 120px; height: 120px; border: 2px solid #10b981; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(16,185,129,0.08); position: relative;">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #10b981; font-weight: 600;">Cluster B</div>
+              <div style="font-size: 9px; color: rgba(255,255,255,0.4); margin-top: 4px;">Executor</div>
+              <div class="aeos-cluster-pulse" style="position: absolute; inset: -4px; border: 1px solid rgba(16,185,129,0.3); border-radius: 14px; animation: aeosPulse 2s ease-in-out infinite 0.5s;"></div>
+            </div>
+          </div>
+          <div style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: rgba(255,255,255,0.25); margin-top: 16px;">↻ No shared secrets. No private-key transfer. Invalid anything → rejected.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/03 execution engine</span>
+    <h2 class="sec-title reveal">15-stage pipeline, DAG executor, checkpoint/replay</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">Every run compiles into a DAG, executed topologically. The 15-stage pipeline checkpoints after each node, records metrics (p50/p95/p99), and builds a traceable execution graph. If a node fails, the engine replays from the last checkpoint — not from scratch.</p>
+        <p class="sec-lead">Six cognitive agents run through an 11-step lifecycle: Planner, Research, Analyst, Executor, Reviewer, and Simple. Each agent thinks, plans, acts — and every decision is recorded, introspectable, and replayable.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div style="width: 100%; height: 280px; display: flex; align-items: flex-end; justify-content: center; gap: 18px; padding: 30px 20px;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8b5cf6;">p50</div>
+            <div style="width: 40px; height: 0; background: linear-gradient(to top, #8b5cf6, #a78bfa); border-radius: 4px 4px 0 0; animation: aeosBarGrow 1.5s 0.3s forwards;" data-target-height="80"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.4);">12ms</div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #22d3ee;">p95</div>
+            <div style="width: 40px; height: 0; background: linear-gradient(to top, #22d3ee, #67e8f9); border-radius: 4px 4px 0 0; animation: aeosBarGrow 1.5s 0.6s forwards;" data-target-height="140"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.4);">47ms</div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #10b981;">p99</div>
+            <div style="width: 40px; height: 0; background: linear-gradient(to top, #10b981, #34d399); border-radius: 4px 4px 0 0; animation: aeosBarGrow 1.5s 0.9s forwards;" data-target-height="190"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.4);">95ms</div>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; margin-left: 30px;">
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #f59e0b;">failover</div>
+            <div style="width: 40px; height: 0; background: linear-gradient(to top, #f59e0b, #fbbf24); border-radius: 4px 4px 0 0; animation: aeosBarGrow 1.5s 1.2s forwards;" data-target-height="120"></div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: rgba(255,255,255,0.4);">77ms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal">/04 rag knowledge engine</span>
+    <h2 class="sec-title reveal">Offline, zero API keys, cited answers</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">The RAG Knowledge Engine is fully self-contained: document ingestion, embedding, retrieval, and grounded cited answer generation all work locally. It runs completely offline with zero API keys — the embedding model (~90 MB) is cached on first run.</p>
+        <p class="sec-lead">It ships with a browser UI and produces cited extractive answers, not hallucinated summaries. The ML pipeline includes model training and a versioned on-disk registry, while the GitHub Analyzer handles repository analysis.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div style="width: 100%; padding: 30px; display: flex; flex-direction: column; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="color: #8b5cf6; min-width: 90px;">ingest →</span>
+            <div style="flex: 1; height: 6px; background: rgba(139,92,246,0.15); border-radius: 3px; overflow: hidden;">
+              <div style="width: 0; height: 100%; background: linear-gradient(90deg, #8b5cf6, #a78bfa); border-radius: 3px; animation: aeosPipelineFill 2s 0.3s forwards;"></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="color: #22d3ee; min-width: 90px;">embed →</span>
+            <div style="flex: 1; height: 6px; background: rgba(34,211,238,0.15); border-radius: 3px; overflow: hidden;">
+              <div style="width: 0; height: 100%; background: linear-gradient(90deg, #22d3ee, #67e8f9); border-radius: 3px; animation: aeosPipelineFill 2s 0.8s forwards;"></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="color: #10b981; min-width: 90px;">retrieve →</span>
+            <div style="flex: 1; height: 6px; background: rgba(16,185,129,0.15); border-radius: 3px; overflow: hidden;">
+              <div style="width: 0; height: 100%; background: linear-gradient(90deg, #10b981, #34d399); border-radius: 3px; animation: aeosPipelineFill 2s 1.3s forwards;"></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="color: #f59e0b; min-width: 90px;">generate →</span>
+            <div style="flex: 1; height: 6px; background: rgba(245,158,11,0.15); border-radius: 3px; overflow: hidden;">
+              <div style="width: 0; height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 3px; animation: aeosPipelineFill 2s 1.8s forwards;"></div>
+            </div>
+          </div>
+          <div style="color: rgba(255,255,255,0.3); font-size: 9px; margin-top: 8px;">✓ fully offline · zero API keys · cited extractive answers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-footer-cta container">
+    <h3 class="reveal">That's AEOS.</h3>
+    <p class="sec-lead reveal" style="margin-left:auto; margin-right:auto;">Built as the Operating System for Intelligent Organizations — the governance and certification layer above LangGraph, CrewAI, and MCP. Self-hostable, offline-capable, fail-closed by default, honest about what it does.</p>
+    <a href="https://github.com/saichintamani/AEOS" target="_blank" class="case-link">View Source Code on GitHub →</a>
+    <a href="index.html#projects" class="case-link" style="margin-top: 10px;">← back to the other projects</a>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="common.js?v=5.0" defer></script>
+
+<script>
+/* ---------- AEOS Case Study 3D HyperKernel ---------- */
+(function(){
+  const mount = document.getElementById('aeos-case3d');
+  if(!mount || typeof THREE === 'undefined') return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const w = mount.clientWidth || window.innerWidth, h = mount.clientHeight || window.innerHeight;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, w/h, 0.1, 100);
+  camera.position.set(0, 0.6, 7.5);
+  const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  mount.appendChild(renderer.domElement);
+
+  // HyperKernel core - wireframe icosahedron
+  const kernel = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.0, 2),
+    new THREE.MeshStandardMaterial({ color:0x8b5cf6, wireframe:true, transparent:true, opacity:0.35 })
+  );
+  scene.add(kernel);
+
+  // Inner shell
+  scene.add(new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.6, 1),
+    new THREE.MeshBasicMaterial({ color:0x22d3ee, wireframe:true, transparent:true, opacity:0.1 })
+  ));
+
+  // 6 agent nodes orbiting
+  const agentColors = [0x8b5cf6, 0x22d3ee, 0x10b981, 0xf59e0b, 0xec4899, 0x6366f1];
+  const agentNames = ['Planner','Research','Analyst','Executor','Reviewer','Simple'];
+  const agents = agentColors.map((c, i) => {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 12, 12),
+      new THREE.MeshBasicMaterial({ color: c })
+    );
+    scene.add(mesh);
+    return { mesh, offset: (i / 6) * Math.PI * 2, speed: 0.4 + i * 0.08, radius: 2.4 + i * 0.15 };
+  });
+
+  const light = new THREE.PointLight(0x8b5cf6, 1.5);
+  light.position.set(5, 4, 6);
+  scene.add(light);
+  scene.add(new THREE.AmbientLight(0x8b5cf6, 0.3));
+
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth - 0.5);
+    my = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  function resize(){
+    const nw = mount.clientWidth || window.innerWidth, nh = mount.clientHeight || window.innerHeight;
+    camera.aspect = nw/nh; camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  }
+  window.addEventListener('resize', resize);
+
+  let t = 0;
+  function animate(){
+    t += 0.01;
+    kernel.rotation.y += reduced ? 0 : 0.003;
+    kernel.rotation.x += reduced ? 0 : 0.001;
+
+    agents.forEach(a => {
+      const angle = t * a.speed + a.offset;
+      a.mesh.position.set(
+        Math.cos(angle) * a.radius,
+        Math.sin(angle * 0.7) * 0.6,
+        Math.sin(angle) * a.radius
+      );
+    });
+
+    // Pulsing light
+    light.intensity = 1.5 + Math.sin(t * 2) * 0.5;
+
+    camera.position.x += (mx * 1.5 - camera.position.x) * 0.03;
+    camera.position.y += (0.6 - my * 1.0 - camera.position.y) * 0.03;
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+    if(!reduced) requestAnimationFrame(animate);
+  }
+  animate();
+  if(reduced){ renderer.render(scene, camera); }
+})();
+
+/* ---------- AEOS page-specific animations ---------- */
+(function(){
+  // Animate metric bars on scroll
+  const bars = document.querySelectorAll('[data-target-height]');
+  if(!bars.length) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        const target = entry.target;
+        const h = target.dataset.targetHeight;
+        target.style.transition = 'height 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        target.style.height = h + 'px';
+        observer.unobserve(target);
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => observer.observe(b));
+})();
+</script>
+
+<style>
+  @keyframes aeosBootFade {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes aeosPulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+  }
+  @keyframes aeosBeam {
+    0% { left: -20px; }
+    100% { left: 100%; }
+  }
+  @keyframes aeosBeamReverse {
+    0% { right: -20px; }
+    100% { right: 100%; }
+  }
+  @keyframes aeosBarGrow {
+    from { height: 0; }
+    to { height: var(--h, 80px); }
+  }
+  @keyframes aeosPipelineFill {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+</style>
+
+</body>
+</html>

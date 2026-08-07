@@ -1901,3 +1901,92 @@ document.addEventListener('keydown', (e) => {
     renderSwarm();
   }
 })();
+
+/* ---------- AEOS Spotlight 3D HyperKernel ---------- */
+(function(){
+  const mount = document.getElementById('aeos-3d');
+  if(!mount || typeof THREE === 'undefined') return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const w = mount.clientWidth || 300, h = mount.clientHeight || 300;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, w/h, 0.1, 100);
+  camera.position.set(0, 0, 7.5);
+  const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  mount.appendChild(renderer.domElement);
+
+  const kernel = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(2.0, 2),
+    new THREE.MeshStandardMaterial({ color:0x8b5cf6, wireframe:true, transparent:true, opacity:0.35 })
+  );
+  scene.add(kernel);
+
+  scene.add(new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.6, 1),
+    new THREE.MeshBasicMaterial({ color:0x22d3ee, wireframe:true, transparent:true, opacity:0.1 })
+  ));
+
+  const agentColors = [0x8b5cf6, 0x22d3ee, 0x10b981, 0xf59e0b, 0xec4899, 0x6366f1];
+  const agents = agentColors.map((c, i) => {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 12, 12),
+      new THREE.MeshBasicMaterial({ color: c })
+    );
+    scene.add(mesh);
+    return { mesh, offset: (i / 6) * Math.PI * 2, speed: 0.4 + i * 0.08, radius: 2.4 + i * 0.15 };
+  });
+
+  const light = new THREE.PointLight(0x8b5cf6, 1.5);
+  light.position.set(5, 4, 6);
+  scene.add(light);
+  scene.add(new THREE.AmbientLight(0x8b5cf6, 0.3));
+
+  let mx = 0, my = 0;
+  mount.addEventListener('mousemove', e => {
+    const rect = mount.getBoundingClientRect();
+    mx = ((e.clientX - rect.left) / w - 0.5);
+    my = ((e.clientY - rect.top) / h - 0.5);
+  });
+  mount.addEventListener('mouseleave', () => { mx = 0; my = 0; });
+
+  function resize(){
+    if(!mount) return;
+    const nw = mount.clientWidth || 300, nh = mount.clientHeight || 300;
+    camera.aspect = nw/nh; camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  }
+  window.addEventListener('resize', resize);
+  
+  // Also observe size changes directly (useful for CSS flex/grid layouts)
+  if(window.ResizeObserver) {
+    new ResizeObserver(resize).observe(mount);
+  }
+
+  let t = 0;
+  function animate(){
+    t += 0.01;
+    kernel.rotation.y += reduced ? 0 : 0.003;
+    kernel.rotation.x += reduced ? 0 : 0.001;
+
+    agents.forEach(a => {
+      const angle = t * a.speed + a.offset;
+      a.mesh.position.set(
+        Math.cos(angle) * a.radius,
+        Math.sin(angle * 0.7) * 0.6,
+        Math.sin(angle) * a.radius
+      );
+    });
+
+    light.intensity = 1.5 + Math.sin(t * 2) * 0.5;
+    camera.position.x += (mx * 2.5 - camera.position.x) * 0.05;
+    camera.position.y += (-my * 2.5 - camera.position.y) * 0.05;
+    camera.lookAt(0, 0, 0);
+    
+    renderer.render(scene, camera);
+    if(!reduced) requestAnimationFrame(animate);
+  }
+  animate();
+  if(reduced){ renderer.render(scene, camera); }
+})();
