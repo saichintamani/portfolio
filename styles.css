@@ -734,7 +734,7 @@
   top: 50%;
   right: 0;
   transform: translateY(-50%);
-  width: 440px;
+  width: 480px;
   height: 480px;
   perspective: 1200px;
   z-index: 20;
@@ -771,56 +771,40 @@
 }
 
 .portrait-glow {
-  position: absolute;
-  inset: -20px;
-  background: radial-gradient(circle at center, rgba(139,92,246,0.15) 0%, transparent 70%);
-  transform: translateZ(-50px);
-  pointer-events: none;
+  display: none;
 }
 
 .portrait-ring {
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  border: 4px solid rgba(255, 255, 255, 0.03);
-  border-bottom: 6px solid rgba(139, 92, 246, 0.7);
-  border-right: 6px solid rgba(34, 211, 238, 0.5);
-  box-shadow: 
-    0 30px 60px rgba(0,0,0,0.8),
-    inset 0 0 40px rgba(139,92,246,0.15);
-  transform: translateZ(-20px) rotateX(10deg) rotateY(-15deg);
-  pointer-events: none;
+  display: none;
 }
 
 .portrait-image-layer {
   position: absolute;
-  bottom: 0;
   width: 100%;
   height: 100%;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
-  transform: translateZ(30px);
+  align-items: center;
+  transform: translateZ(20px);
   pointer-events: none;
 }
 
 .portrait-image-layer img {
-  max-width: 90%;
-  max-height: 95%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 98%);
-  mask-image: linear-gradient(to bottom, black 75%, transparent 98%);
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+  -webkit-mask-image: radial-gradient(circle at center, black 55%, transparent 75%);
+  mask-image: radial-gradient(circle at center, black 55%, transparent 75%);
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8));
 }
 
 .portrait-lighting {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(255,255,255,0.08) 0%, transparent 60%);
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(255,255,255,0.08) 0%, transparent 50%);
   transform: translateZ(40px);
   pointer-events: none;
   mix-blend-mode: overlay;
-  -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 98%);
-  mask-image: linear-gradient(to bottom, black 75%, transparent 98%);
+  -webkit-mask-image: radial-gradient(circle at center, black 55%, transparent 75%);
+  mask-image: radial-gradient(circle at center, black 55%, transparent 75%);
 }
