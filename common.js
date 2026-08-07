@@ -1770,8 +1770,8 @@ document.addEventListener('keydown', (e) => {
     const xNorm = (x / rect.width) * 2 - 1;
     const yNorm = (y / rect.height) * 2 - 1;
     
-    targetX = yNorm * -5;
-    targetY = xNorm * 5;
+    targetX = yNorm * -12;
+    targetY = xNorm * 12;
 
     if(lighting) {
       const lx = (x / rect.width) * 100;
@@ -1869,7 +1869,7 @@ document.addEventListener('keydown', (e) => {
     let w = 480, h = 480;
     swarmCanvas.width = w;
     swarmCanvas.height = h;
-    const particles = Array.from({length: 40}, () => ({
+    const particles = Array.from({length: 80}, () => ({
       x: Math.random() * w, y: Math.random() * h,
       vx: (Math.random()-0.5)*2, vy: (Math.random()-0.5)*2,
       size: Math.random()*1.5 + 0.5
@@ -1880,8 +1880,8 @@ document.addEventListener('keydown', (e) => {
       ctx.fillStyle = 'rgba(34, 211, 238, 0.5)';
       particles.forEach(p => {
         if(isHovering) {
-          p.vx += (localMouseX - p.x) * 0.0015;
-          p.vy += (localMouseY - p.y) * 0.0015;
+          p.vx += (localMouseX - p.x) * 0.0035;
+          p.vy += (localMouseY - p.y) * 0.0035;
         }
         p.vx *= 0.95; p.vy *= 0.95;
         p.x += p.vx + (Math.random()-0.5)*0.5;
