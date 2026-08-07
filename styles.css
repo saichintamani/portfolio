@@ -727,3 +727,90 @@
 .req-check.drawn path{stroke-dashoffset:0;}
 .req-item h4{font-size:14.5px; margin-bottom:5px; color:var(--text);}
 .req-item p{font-size:13px; color:var(--text-dim); line-height:1.55; margin:0;}
+
+/* ---- INTERACTIVE 3D PORTRAIT ---- */
+.hero-portrait-mount {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 320px;
+  height: 420px;
+  perspective: 1000px;
+  z-index: 20;
+}
+
+@media (max-width: 900px) {
+  .hero-portrait-mount {
+    display: none;
+  }
+}
+
+.portrait-3d-scene {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+  animation: portraitFloat 6s ease-in-out infinite;
+}
+
+@keyframes portraitFloat {
+  0%, 100% { transform: translateY(0) rotateX(0) rotateY(0); }
+  50% { transform: translateY(-12px) rotateX(2deg) rotateY(-1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-3d-scene {
+    animation: none;
+    transition: none;
+  }
+}
+
+.portrait-glow {
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle at center, rgba(34,211,238,0.15) 0%, transparent 60%);
+  transform: translateZ(-30px);
+  pointer-events: none;
+}
+
+.portrait-ring {
+  position: absolute;
+  inset: 10%;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 50%;
+  transform: translateZ(-15px);
+  box-shadow: 0 0 20px rgba(34,211,238,0.1), inset 0 0 20px rgba(34,211,238,0.1);
+  pointer-events: none;
+  background: rgba(10, 10, 15, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.portrait-image-layer {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  overflow: hidden;
+  transform: translateZ(20px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.05);
+  background: #000;
+}
+
+.portrait-image-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait-lighting {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at var(--lx, 50%) var(--ly, 50%), rgba(255,255,255,0.1) 0%, transparent 50%);
+  transform: translateZ(25px);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}

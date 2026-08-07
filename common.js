@@ -1740,3 +1740,70 @@ document.addEventListener('keydown', (e) => {
   }
   renderSwarm();
 })();
+
+/* ---------- Interactive 3D Portrait Logic ---------- */
+(function(){
+  const mount = document.getElementById('hero-portrait');
+  if(!mount) return;
+  const scene = mount.querySelector('.portrait-3d-scene');
+  const lighting = mount.querySelector('.portrait-lighting');
+  if(!scene) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  let targetX = 0, targetY = 0;
+  let currentX = 0, currentY = 0;
+  let isHovering = false;
+
+  mount.addEventListener('mousemove', (e) => {
+    isHovering = true;
+    scene.style.animation = 'none';
+    const rect = mount.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const xNorm = (x / rect.width) * 2 - 1;
+    const yNorm = (y / rect.height) * 2 - 1;
+    
+    targetX = yNorm * -5;
+    targetY = xNorm * 5;
+
+    if(lighting) {
+      const lx = (x / rect.width) * 100;
+      const ly = (y / rect.height) * 100;
+      lighting.style.setProperty('--lx', lx + '%');
+      lighting.style.setProperty('--ly', ly + '%');
+    }
+  });
+
+  mount.addEventListener('mouseleave', () => {
+    isHovering = false;
+    targetX = 0;
+    targetY = 0;
+    if(lighting) {
+      lighting.style.setProperty('--lx', '50%');
+      lighting.style.setProperty('--ly', '50%');
+    }
+  });
+
+  function lerp(start, end, factor) {
+    return start + (end - start) * factor;
+  }
+
+  function update() {
+    currentX = lerp(currentX, targetX, 0.08);
+    currentY = lerp(currentY, targetY, 0.08);
+    
+    if (isHovering || Math.abs(currentX) > 0.01 || Math.abs(currentY) > 0.01) {
+      scene.style.transform = `translateY(0) rotateX(${currentX}deg) rotateY(${currentY}deg)`;
+    } else if (!isHovering && scene.style.animation === 'none') {
+      scene.style.animation = '';
+      scene.style.transform = '';
+    }
+    
+    requestAnimationFrame(update);
+  }
+  
+  update();
+})();
