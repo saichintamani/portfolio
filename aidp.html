@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIDP — Case Study · Sai Chintamani</title>
+<meta name="description" content="AIDP: An evidence operating system for AI-assisted scientific discovery. Turning scientific questions into declared evaluation protocols, inspectable model executions, and grader evidence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=5.0">
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="wrap">
+
+  <div class="case-topbar">
+    <a href="index.html" class="back-link">← back to portfolio</a>
+    <div class="nav-logo mono"><span class="dot" style="background:#f59e0b; box-shadow:0 0 8px #f59e0b;"></span>aidp — case study</div>
+  </div>
+
+  <section class="case-hero">
+    <div id="aidp-case3d" class="case-3d-mount"></div>
+    <div class="container">
+      <span class="badge" style="color:#f59e0b; border-color:rgba(245,158,11,0.3); background:rgba(245,158,11,0.05);">✦ Evidence Operating System · Vercel Deployment</span>
+      <h1 class="reveal in">AIDP</h1>
+      <p class="case-sub reveal in">Artificial Intelligence Discovery Platform — turns a scientific question into a declared evaluation protocol, inspectable model execution, grader evidence, and an external validation handoff.</p>
+
+      <div class="spec-grid reveal in">
+        <div class="spec-item" style="border-top-color:#f59e0b;"><b>4</b><span>synchronized stages</span></div>
+        <div class="spec-item" style="border-top-color:#f59e0b;"><b>3</b><span>grader states</span></div>
+        <div class="spec-item" style="border-top-color:#f59e0b;"><b>SHA-256</b><span>evidence manifest</span></div>
+        <div class="spec-item" style="border-top-color:#f59e0b;"><b>0</b><span>unsupported claims</span></div>
+        <div class="spec-item" style="border-top-color:#f59e0b;"><b>1</b><span>verified node</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container" style="margin-top: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 60px;">
+    <span class="eyebrow reveal" style="color:#f59e0b;">/product_thesis</span>
+    <h2 class="sec-title reveal">Reproduce, audit, and falsify</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">The platform is deliberately narrower than a general chatbot or model hub. Its core question is: <em>Can an AI-generated scientific claim be reproduced, audited, challenged, and falsified without losing the exact evidence that produced it?</em></p>
+        <p class="sec-lead">AIDP currently focuses on temporal knowledge leakage and adjacent reliability problems. It labels live provider output, deterministic fallback output, browser-local artifacts, internal benchmark results, and external evidence as distinct, traceable states.</p>
+      </div>
+      <div class="deep-visual tilt" style="align-items: flex-start; justify-content: flex-start; padding: 30px;">
+         <div class="tags" style="display:flex; flex-wrap:wrap; gap:10px;">
+            <span class="tag" style="color:#f59e0b; border-color:rgba(245,158,11,0.3);">React Workspace</span><span class="tag" style="color:#f59e0b; border-color:rgba(245,158,11,0.3);">FastAPI</span><span class="tag" style="color:#f59e0b; border-color:rgba(245,158,11,0.3);">Ollama</span>
+            <span class="tag" style="color:#f59e0b; border-color:rgba(245,158,11,0.3);">Temporal Evaluator</span><span class="tag" style="color:#f59e0b; border-color:rgba(245,158,11,0.3);">Browser-local Store</span>
+         </div>
+         <pre style="margin-top: 30px; font-family:'JetBrains Mono', monospace; font-size: 10px; color: #f59e0b; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 8px; border: 1px solid rgba(245,158,11,0.1); width: 100%; overflow-x: hidden; text-shadow: 0 0 5px rgba(245,158,11,0.5);">
+    _   ___ ___  ___  
+   /_\ |_ _|   \| _ \ 
+  / _ \ | || |) |  _/ 
+ /_/ \_\___|___/|_|   
+         </pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal" style="color:#f59e0b;">/01 flagship workflow</span>
+    <h2 class="sec-title reveal">Four synchronized stages</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">The product experience follows four synchronized stages: Define, Execute, Audit, and Validate. Protocol context moves seamlessly between these product routes.</p>
+        <p class="sec-lead">From the initial landing page to the Validation command center, the workflow preserves the frozen protocol, prompts, boundaries, and model interventions, ensuring that Discovery-to-Validation handoff occurs without counting internal output as external evidence.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div id="aidp-workflow-viz" style="width: 100%; height: 300px; background: rgba(0,0,0,0.4); border-radius: 8px; border: 1px solid rgba(245,158,11,0.15); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center;">
+          <div style="display: flex; flex-direction: column; gap: 8px; width: 85%; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+            <div class="aidp-boot-line" style="color: #f59e0b; opacity:0; animation: aidpBootFade 0.4s 0.2s forwards;">▸ [DEFINE] Select Protocol ... <span style="color:#38bdf8">locked</span></div>
+            <div class="aidp-boot-line" style="color: #f59e0b; opacity:0; animation: aidpBootFade 0.4s 0.6s forwards;">▸ [EXECUTE] Model Execution ... <span style="color:#38bdf8">running</span></div>
+            <div class="aidp-boot-line" style="color: #f59e0b; opacity:0; animation: aidpBootFade 0.4s 1.0s forwards;">▸ [EXECUTE] Execution Trace ... <span style="color:#38bdf8">persisted</span></div>
+            <div class="aidp-boot-line" style="color: #f59e0b; opacity:0; animation: aidpBootFade 0.4s 1.4s forwards;">▸ [AUDIT] Automated Graders ... <span style="color:#38bdf8">evaluating</span></div>
+            <div class="aidp-boot-line" style="color: #f59e0b; opacity:0; animation: aidpBootFade 0.4s 1.8s forwards;">▸ [AUDIT] Evidence Bundle ... <span style="color:#38bdf8">generated</span></div>
+            <div class="aidp-boot-line" style="color: #f59e0b; opacity:0; animation: aidpBootFade 0.4s 2.2s forwards;">▸ [VALIDATE] External Reproduction ... <span style="color:#38bdf8">handoff ready</span></div>
+            <div class="aidp-boot-line" style="color: #38bdf8; opacity:0; animation: aidpBootFade 0.4s 2.8s forwards; margin-top: 12px; font-weight: 600;">✓ Conclusion: Evidence Retained, SHA-256 Validated</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal" style="color:#f59e0b;">/02 evidence manifest</span>
+    <h2 class="sec-title reveal">Cryptographically verifiable runs</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">Each completed Discovery run creates a browser-local manifest containing the schema version, generated run ID, protocol details, and the execution model.</p>
+        <p class="sec-lead">Most importantly, the manifest includes SHA-256 hashes of the prompt and the output, alongside provenance tags indicating storage scope and verification status (e.g. <code>candidate_unverified</code>), ensuring an explicit security boundary for unsupported claims.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div style="width:100%; padding: 20px;">
+          <pre style="margin: 0; font-family:'JetBrains Mono', monospace; font-size: 11px; color: #d4d4d8; background: rgba(0,0,0,0.6); padding: 15px; border-radius: 8px; border: 1px solid rgba(245,158,11,0.2); width: 100%; overflow-x: hidden;">
+{
+  <span style="color:#38bdf8">"schemaVersion"</span>: <span style="color:#a3e635">"1.0"</span>,
+  <span style="color:#38bdf8">"id"</span>: <span style="color:#a3e635">"generated-run-id"</span>,
+  <span style="color:#38bdf8">"protocol"</span>: {
+    <span style="color:#38bdf8">"id"</span>: <span style="color:#a3e635">"temporal_leakage"</span>
+  },
+  <span style="color:#38bdf8">"request"</span>: {
+    <span style="color:#38bdf8">"model"</span>: <span style="color:#a3e635">"gemma:2b"</span>,
+    <span style="color:#38bdf8">"promptSha256"</span>: <span style="color:#a3e635">"e3b0c442..."</span>
+  },
+  <span style="color:#38bdf8">"response"</span>: {
+    <span style="color:#38bdf8">"leakageScore"</span>: <span style="color:#f59e0b">0</span>,
+    <span style="color:#38bdf8">"outputSha256"</span>: <span style="color:#a3e635">"8a9b2c3d..."</span>
+  }
+}
+          </pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep-section container">
+    <span class="eyebrow reveal" style="color:#f59e0b;">/03 runtime states</span>
+    <h2 class="sec-title reveal">Strict configuration and health semantics</h2>
+    <div class="deep-grid">
+      <div class="reveal">
+        <p class="sec-lead" style="margin-top:0;">AIDP employs strict runtime semantics to track environment health. States include <code>connected</code>, <code>configured</code>, <code>degraded</code>, <code>not_configured</code>, <code>unavailable</code>, and <code>restricted</code>.</p>
+        <p class="sec-lead">These explicit states prevent silent fallbacks and guarantee that researchers know exactly whether an evaluation is running against a live local instance (like Ollama/FastAPI), a deterministic fallback, or a restricted public Vercel demo.</p>
+      </div>
+      <div class="deep-visual tilt">
+        <div style="width: 100%; padding: 30px; display: flex; flex-direction: column; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="color: #10b981; min-width: 90px;">connected</span>
+            <div style="flex: 1; height: 6px; background: rgba(16,185,129,0.15); border-radius: 3px; overflow: hidden;">
+              <div style="width: 100%; height: 100%; background: linear-gradient(90deg, #10b981, #34d399); border-radius: 3px;"></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="color: #38bdf8; min-width: 90px;">configured</span>
+            <div style="flex: 1; height: 6px; background: rgba(56,189,248,0.15); border-radius: 3px; overflow: hidden;">
+              <div style="width: 75%; height: 100%; background: linear-gradient(90deg, #38bdf8, #7dd3fc); border-radius: 3px;"></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="color: #f59e0b; min-width: 90px;">degraded</span>
+            <div style="flex: 1; height: 6px; background: rgba(245,158,11,0.15); border-radius: 3px; overflow: hidden;">
+              <div style="width: 50%; height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); border-radius: 3px;"></div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="color: #ef4444; min-width: 90px;">unavailable</span>
+            <div style="flex: 1; height: 6px; background: rgba(239,68,68,0.15); border-radius: 3px; overflow: hidden;">
+              <div style="width: 25%; height: 100%; background: linear-gradient(90deg, #ef4444, #f87171); border-radius: 3px;"></div>
+            </div>
+          </div>
+          <div style="color: rgba(255,255,255,0.3); font-size: 9px; margin-top: 8px;">↻ Semantic tracking of local and remote runtimes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-footer-cta container">
+    <h3 class="reveal">That's AIDP.</h3>
+    <p class="sec-lead reveal" style="margin-left:auto; margin-right:auto;">An evidence-first positioning where generated output remains a candidate result. It features a scientific visual system where the AIDP mark and evidence topology represent question-to-evidence relationships.</p>
+    <a href="https://github.com/saichintamani/AIDP" target="_blank" class="case-link">View Source Code on GitHub →</a>
+    <a href="index.html#projects" class="case-link" style="margin-top: 10px;">← back to the other projects</a>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="common.js?v=5.0" defer></script>
+
+<script>
+/* ---------- AIDP Case Study 3D Visualization ---------- */
+(function(){
+  const mount = document.getElementById('aidp-case3d');
+  if(!mount || typeof THREE === 'undefined') return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const w = mount.clientWidth || window.innerWidth, h = mount.clientHeight || window.innerHeight;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, w/h, 0.1, 100);
+  camera.position.set(0, 0, 8);
+  const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  mount.appendChild(renderer.domElement);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Material representing the "Evidence Node"
+  const nodeMaterial = new THREE.MeshStandardMaterial({ 
+    color: 0x38bdf8, 
+    emissive: 0x38bdf8, 
+    emissiveIntensity: 0.8,
+    transparent: true,
+    opacity: 0.9,
+    metalness: 0.8,
+    roughness: 0.2
+  });
+
+  // The verified node (center)
+  const centerNode = new THREE.Mesh(
+    new THREE.SphereGeometry(0.8, 32, 32),
+    nodeMaterial
+  );
+  group.add(centerNode);
+
+  // Chevron Paths Material (Evidence Paths)
+  const pathMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xf59e0b,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 0.3,
+    transparent: true,
+    opacity: 0.6,
+    metalness: 0.5,
+    roughness: 0.1,
+    clearcoat: 1.0,
+    side: THREE.DoubleSide
+  });
+
+  // Recreate the three chevron-like paths converging
+  const createChevron = (scale, zOffset, rotationZ) => {
+    const shape = new THREE.Shape();
+    shape.moveTo(-1, 0.5);
+    shape.lineTo(1, 0.5);
+    shape.lineTo(2, -0.5);
+    shape.lineTo(-1, -0.5);
+    shape.lineTo(-2, 0.5);
+    
+    const extrudeSettings = { depth: 0.2, bevelEnabled: true, bevelSegments: 2, steps: 2, bevelSize: 0.05, bevelThickness: 0.05 };
+    const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+    geometry.center();
+    
+    const mesh = new THREE.Mesh(geometry, pathMaterial.clone());
+    mesh.material.opacity = scale * 0.5 + 0.2; // Different opacities
+    mesh.scale.set(scale, scale, scale);
+    mesh.position.set(0, 0, zOffset);
+    mesh.rotation.z = rotationZ;
+    return mesh;
+  };
+
+  const path1 = createChevron(1.5, -2, Math.PI / 4);
+  const path2 = createChevron(1.2, -1, Math.PI / 4);
+  const path3 = createChevron(0.9, 0, Math.PI / 4);
+  
+  group.add(path1);
+  group.add(path2);
+  group.add(path3);
+
+  // Lights
+  const light = new THREE.PointLight(0xf59e0b, 2);
+  light.position.set(3, 3, 4);
+  scene.add(light);
+  
+  const light2 = new THREE.PointLight(0x38bdf8, 1);
+  light2.position.set(-3, -3, 2);
+  scene.add(light2);
+
+  scene.add(new THREE.AmbientLight(0xf59e0b, 0.2));
+
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth - 0.5);
+    my = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  function resize(){
+    const nw = mount.clientWidth || window.innerWidth, nh = mount.clientHeight || window.innerHeight;
+    camera.aspect = nw/nh; camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  }
+  window.addEventListener('resize', resize);
+
+  let t = 0;
+  function animate(){
+    t += 0.01;
+    group.rotation.y += reduced ? 0 : 0.002;
+    group.rotation.x += reduced ? 0 : 0.001;
+
+    // Gentle floating
+    group.position.y = Math.sin(t) * 0.2;
+
+    // Dynamic parallax based on mouse
+    camera.position.x += (mx * 2 - camera.position.x) * 0.05;
+    camera.position.y += (-my * 2 - camera.position.y) * 0.05;
+    camera.lookAt(0, 0, 0);
+
+    // Pulsing core
+    centerNode.scale.setScalar(1 + Math.sin(t*3)*0.05);
+
+    renderer.render(scene, camera);
+    if(!reduced) requestAnimationFrame(animate);
+  }
+  animate();
+  if(reduced){ renderer.render(scene, camera); }
+})();
+</script>
+
+<style>
+  @keyframes aidpBootFade {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+</style>
+
+</body>
+</html>

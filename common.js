@@ -2092,3 +2092,130 @@ document.addEventListener('keydown', (e) => {
   animate();
   if(reduced){ renderer.render(scene, camera); }
 })();
+
+/* ---------- AIDP Interactive 3D Symbol (Main Page) ---------- */
+(function(){
+  const mount = document.getElementById('aidp-3d');
+  if(!mount || typeof THREE === 'undefined') return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let w = mount.clientWidth || 340, h = mount.clientHeight || 340;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, w/h, 0.1, 100);
+  camera.position.set(0, 0, 8);
+  const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+  renderer.setSize(w, h);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  mount.appendChild(renderer.domElement);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Material representing the "Evidence Node"
+  const nodeMaterial = new THREE.MeshStandardMaterial({ 
+    color: 0x38bdf8, 
+    emissive: 0x38bdf8, 
+    emissiveIntensity: 0.8,
+    transparent: true,
+    opacity: 0.9,
+    metalness: 0.8,
+    roughness: 0.2
+  });
+
+  // The verified node (center)
+  const centerNode = new THREE.Mesh(
+    new THREE.SphereGeometry(0.8, 32, 32),
+    nodeMaterial
+  );
+  group.add(centerNode);
+
+  // Chevron Paths Material (Evidence Paths)
+  const pathMaterial = new THREE.MeshPhysicalMaterial({
+    color: 0xf59e0b,
+    emissive: 0xf59e0b,
+    emissiveIntensity: 0.3,
+    transparent: true,
+    opacity: 0.6,
+    metalness: 0.5,
+    roughness: 0.1,
+    clearcoat: 1.0,
+    side: THREE.DoubleSide
+  });
+
+  // Recreate the three chevron-like paths converging
+  const createChevron = (scale, zOffset, rotationZ) => {
+    const shape = new THREE.Shape();
+    shape.moveTo(-1, 0.5);
+    shape.lineTo(1, 0.5);
+    shape.lineTo(2, -0.5);
+    shape.lineTo(-1, -0.5);
+    shape.lineTo(-2, 0.5);
+    
+    const extrudeSettings = { depth: 0.2, bevelEnabled: true, bevelSegments: 2, steps: 2, bevelSize: 0.05, bevelThickness: 0.05 };
+    const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+    geometry.center();
+    
+    const mesh = new THREE.Mesh(geometry, pathMaterial.clone());
+    mesh.material.opacity = scale * 0.5 + 0.2; // Different opacities
+    mesh.scale.set(scale, scale, scale);
+    mesh.position.set(0, 0, zOffset);
+    mesh.rotation.z = rotationZ;
+    return mesh;
+  };
+
+  const path1 = createChevron(1.5, -2, Math.PI / 4);
+  const path2 = createChevron(1.2, -1, Math.PI / 4);
+  const path3 = createChevron(0.9, 0, Math.PI / 4);
+  
+  group.add(path1);
+  group.add(path2);
+  group.add(path3);
+
+  // Lights
+  const light = new THREE.PointLight(0xf59e0b, 2);
+  light.position.set(3, 3, 4);
+  scene.add(light);
+  
+  const light2 = new THREE.PointLight(0x38bdf8, 1);
+  light2.position.set(-3, -3, 2);
+  scene.add(light2);
+
+  scene.add(new THREE.AmbientLight(0xf59e0b, 0.2));
+
+  let mx = 0, my = 0;
+  window.addEventListener('mousemove', e => {
+    mx = (e.clientX / window.innerWidth - 0.5);
+    my = (e.clientY / window.innerHeight - 0.5);
+  });
+
+  function resize(){
+    const nw = mount.clientWidth || window.innerWidth, nh = mount.clientHeight || window.innerHeight;
+    camera.aspect = nw/nh; camera.updateProjectionMatrix();
+    renderer.setSize(nw, nh);
+  }
+  window.addEventListener('resize', resize);
+  if(window.ResizeObserver) new ResizeObserver(resize).observe(mount);
+
+  let t = 0;
+  function animate(){
+    t += 0.01;
+    group.rotation.y += reduced ? 0 : 0.002;
+    group.rotation.x += reduced ? 0 : 0.001;
+
+    // Gentle floating
+    group.position.y = Math.sin(t) * 0.2;
+
+    // Dynamic parallax based on mouse
+    camera.position.x += (mx * 2 - camera.position.x) * 0.05;
+    camera.position.y += (-my * 2 - camera.position.y) * 0.05;
+    camera.lookAt(0, 0, 0);
+
+    // Pulsing core
+    centerNode.scale.setScalar(1 + Math.sin(t*3)*0.05);
+
+    renderer.render(scene, camera);
+    if(!reduced) requestAnimationFrame(animate);
+  }
+  animate();
+  if(reduced){ renderer.render(scene, camera); }
+})();

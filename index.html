@@ -286,6 +286,69 @@
         </div>
       </div>
 
+      <!-- AIDP Spotlight Project -->
+      <div class="spotlight-card reveal tilt" style="position: relative; overflow: hidden; border-color: rgba(245,158,11,0.2);">
+        <style>
+          @keyframes float-aidp {
+            0% { transform: translateY(0) rotate(5deg); opacity: 0.1; }
+            50% { transform: translateY(-30px) rotate(5deg); opacity: 0.15; filter: drop-shadow(0 0 10px #f59e0b); }
+            100% { transform: translateY(0) rotate(5deg); opacity: 0.1; }
+          }
+        </style>
+        <div class="watermark-logo" style="position: absolute; right: 2%; top: 10%; font-size: 9rem; font-weight: 900; line-height: 0.8; color: transparent; -webkit-text-stroke: 4px #f59e0b; z-index: 0; pointer-events: none; user-select: none; writing-mode: vertical-rl; text-orientation: mixed; animation: float-aidp 8s ease-in-out infinite;">
+          AIDP
+        </div>
+        <div class="spotlight-header" style="position: relative; z-index: 1;">
+           <span class="status shipped glow" style="color:#f59e0b; text-shadow:0 0 8px #f59e0b; border-color:rgba(245,158,11,0.4); background:rgba(245,158,11,0.1);">Evidence Operating System</span>
+           <h2>AIDP</h2>
+           <p class="tagline">An evidence operating system for AI-assisted scientific discovery.</p>
+        </div>
+        <div class="spotlight-body">
+           <div id="aidp-3d" class="spotlight-viz" style="cursor: pointer; background: rgba(0,0,0,0.4); border: 1px solid rgba(245,158,11,0.2);">
+             <!-- Three.js AIDP Symbol will mount here -->
+           </div>
+           <div class="spotlight-content">
+             <ul class="feature-list" style="position: relative; z-index: 1;">
+               <li><strong>Four Synchronized Stages:</strong> Define, Execute, Audit, and Validate — turning a scientific question into an explicit protocol, prompt boundary, and model intervention.</li>
+               <li><strong>Cryptographic Evidence Manifests:</strong> Each run generates a browser-local JSON manifest with SHA-256 hashes of prompts and outputs, explicitly tagging provenance and storage scope.</li>
+               <li><strong>Explicit Runtime Semantics:</strong> A strict health tracking system that prevents silent fallbacks, surfacing whether execution relies on a live local instance or a restricted public demo.</li>
+               <li><strong>Scientific Visual System:</strong> Integrated 3D evidence topology where generated output remains a candidate result until verified via external reproduction and hostile review.</li>
+             </ul>
+             <div class="tags" style="position: relative; z-index: 1;">
+               <span class="tag" style="border-color:rgba(245,158,11,0.3); color:#f59e0b;">React Workspace</span>
+               <span class="tag" style="border-color:rgba(245,158,11,0.3); color:#f59e0b;">FastAPI</span>
+               <span class="tag" style="border-color:rgba(245,158,11,0.3); color:#f59e0b;">Ollama</span>
+               <span class="tag" style="border-color:rgba(245,158,11,0.3); color:#f59e0b;">Vercel</span>
+             </div>
+             <a href="aidp.html" class="case-study-btn" style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.4); color: #f59e0b;">Read Deep Research Case Study →</a>
+             <a href="https://github.com/saichintamani/AIDP" target="_blank" class="github-link">View Source Code →</a>
+           </div>
+        </div>
+
+        <div class="capability-grid" style="margin-top: 30px; position: relative; z-index: 1;">
+          <div class="cap-tile tilt" style="border-color:rgba(245,158,11,0.15);">
+            <div class="cap-viz"><div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;box-shadow:0 0 8px #f59e0b;"></div></div>
+            <div class="cap-title">Explicit Protocol</div>
+            <div class="cap-label">Defined execution boundary</div>
+          </div>
+          <div class="cap-tile tilt" style="border-color:rgba(245,158,11,0.15);">
+            <div class="cap-viz"><div style="width:20px;height:10px;border:1px solid #f59e0b;background:rgba(245,158,11,0.2);"></div></div>
+            <div class="cap-title">SHA-256 Manifest</div>
+            <div class="cap-label">Cryptographic runs</div>
+          </div>
+          <div class="cap-tile tilt" style="border-color:rgba(245,158,11,0.15);">
+            <div class="cap-viz" style="display:flex;gap:4px;"><div style="width:4px;height:12px;background:#10b981;"></div><div style="width:4px;height:12px;background:#f59e0b;"></div><div style="width:4px;height:12px;background:#ef4444;"></div></div>
+            <div class="cap-title">Runtime States</div>
+            <div class="cap-label">No silent fallbacks</div>
+          </div>
+          <div class="cap-tile tilt" style="border-color:rgba(245,158,11,0.15);">
+            <div class="cap-viz"><div style="width:12px;height:12px;border:2px solid #38bdf8;border-radius:2px;"></div></div>
+            <div class="cap-title">Hostile Review</div>
+            <div class="cap-label">External validation handoff</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Spotlight Project -->
       <div class="spotlight-card reveal tilt">
         <img src="https://raw.githubusercontent.com/saichintamani/sai-roadmap-mcp/main/public/logo.png" class="watermark-logo" alt="" style="transform: rotate(-10deg); opacity: 0.15; height: 110%; right: -5%; bottom: -5%; filter: none;">
