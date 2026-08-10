@@ -225,6 +225,45 @@
   .cap-viz.swarm .d3{top:34px; left:40px; animation:swA 3.1s ease-in-out infinite reverse;}
   .cap-viz.swarm .d4{top:18px; left:56px; animation:swB 2.5s ease-in-out infinite reverse;}
   .cap-viz.swarm .d5{top:30px; left:70px; animation:swA 3.6s ease-in-out infinite;}
+  
+  /* ---- AEOS capability dashboard tiles ---- */
+  /* HyperKernel: 6 sequential boot phases lighting up */
+  .cap-viz.aeos-hk{display:flex; align-items:flex-end; justify-content:center; gap:3px; padding-bottom:8px;}
+  .cap-viz.aeos-hk .phase{width:8px; background:var(--violet); border-radius:2px 2px 0 0; opacity:0.2; animation:hkBoot 3.6s ease-in-out infinite;}
+  .cap-viz.aeos-hk .p1{height:10px; animation-delay:0s;}
+  .cap-viz.aeos-hk .p2{height:16px; animation-delay:0.3s;}
+  .cap-viz.aeos-hk .p3{height:22px; animation-delay:0.6s;}
+  .cap-viz.aeos-hk .p4{height:28px; animation-delay:0.9s;}
+  .cap-viz.aeos-hk .p5{height:34px; animation-delay:1.2s;}
+  .cap-viz.aeos-hk .p6{height:40px; animation-delay:1.5s; background:linear-gradient(to top, var(--violet), var(--teal)); box-shadow:0 0 8px var(--teal);}
+  @keyframes hkBoot{0%{opacity:0.15;} 30%{opacity:1; box-shadow:0 0 6px var(--violet);} 70%{opacity:1;} 100%{opacity:0.15;}}
+
+  /* Raft Consensus: leader → follower heartbeat */
+  .cap-viz.aeos-raft2{display:flex; align-items:center; justify-content:center; gap:4px;}
+  .cap-viz.aeos-raft2 .raft-node{width:10px; height:10px; border-radius:50%; background:#22d3ee; box-shadow:0 0 6px #22d3ee;}
+  .cap-viz.aeos-raft2 .raft-node.leader{background:#8b5cf6; box-shadow:0 0 8px #8b5cf6; animation:raftPulse 1.4s ease-in-out infinite;}
+  .cap-viz.aeos-raft2 .raft-beam{width:14px; height:2px; background:var(--violet); position:relative; overflow:hidden;}
+  .cap-viz.aeos-raft2 .raft-beam::after{content:''; position:absolute; top:0; left:0; width:6px; height:100%; background:var(--teal); animation:raftBeam 1.2s linear infinite;}
+  @keyframes raftPulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.3); box-shadow:0 0 12px #8b5cf6;}}
+  @keyframes raftBeam{from{left:-6px;} to{left:100%;}}
+
+  /* DAG Executor: 4 rising pipeline stages */
+  .cap-viz.aeos-dag{display:flex; align-items:flex-end; justify-content:center; gap:6px; height:100%; padding-bottom:8px;}
+  .cap-viz.aeos-dag .dag-bar{width:8px; background:var(--teal); border-radius:2px 2px 0 0; opacity:0.3; transition:0.3s;}
+  .cap-viz.aeos-dag .db1{height:12px; animation:dagFill 3s infinite;}
+  .cap-viz.aeos-dag .db2{height:20px; animation:dagFill 3s 0.4s infinite;}
+  .cap-viz.aeos-dag .db3{height:28px; animation:dagFill 3s 0.8s infinite;}
+  .cap-viz.aeos-dag .db4{height:36px; background:linear-gradient(to top, var(--violet), var(--teal)); opacity:1; box-shadow:0 0 8px var(--teal); animation:dagFill 3s 1.2s infinite;}
+  @keyframes dagFill{0%{opacity:0.2; transform:scaleY(0.3);} 40%{opacity:1; transform:scaleY(1);} 70%{opacity:1; transform:scaleY(1);} 100%{opacity:0.2; transform:scaleY(0.3);}}
+
+  /* Federation: two clusters with ES256 arrow */
+  .cap-viz.aeos-fed{display:flex; align-items:center; justify-content:center; gap:6px;}
+  .cap-viz.aeos-fed .fed-a,.cap-viz.aeos-fed .fed-b{width:12px; height:12px; border-radius:3px; border:2px solid var(--teal); background:rgba(34,211,238,0.15); box-shadow:0 0 4px var(--teal);}
+  .cap-viz.aeos-fed .fed-b{border-color:var(--violet); background:rgba(139,92,246,0.15); box-shadow:0 0 4px var(--violet);}
+  .cap-viz.aeos-fed .fed-arrow{width:24px; height:2px; background:var(--line); position:relative; overflow:hidden;}
+  .cap-viz.aeos-fed .fed-arrow::after{content:''; position:absolute; top:0; left:0; width:10px; height:100%; background:linear-gradient(90deg, var(--teal), var(--violet)); animation:fedPing 2s linear infinite;}
+  @keyframes fedPing{from{left:-10px;} to{left:100%;}}
+
   @keyframes swA{0%,100%{transform:translate(0,0);} 50%{transform:translate(10px,-8px);}}
   @keyframes swB{0%,100%{transform:translate(0,0);} 50%{transform:translate(-8px,10px);}}
 

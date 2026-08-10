@@ -227,9 +227,18 @@
     <div class="build-log">
 
       <!-- AEOS Spotlight Project -->
-      <div class="spotlight-card reveal tilt">
-        <img src="https://raw.githubusercontent.com/saichintamani/AEOS/main/docs/assets/aeos-logo.svg" class="watermark-logo" alt="" style="transform: rotate(90deg); opacity: 0.15; height: 160%; right: -20%; bottom: -30%; filter: none;">
-        <div class="spotlight-header">
+      <div class="spotlight-card reveal tilt" style="position: relative; overflow: hidden;">
+        <style>
+          @keyframes float-aeos {
+            0% { transform: translateY(0) rotate(-5deg); opacity: 0.1; }
+            50% { transform: translateY(-30px) rotate(-5deg); opacity: 0.15; filter: drop-shadow(0 0 10px #8b5cf6); }
+            100% { transform: translateY(0) rotate(-5deg); opacity: 0.1; }
+          }
+        </style>
+        <div class="watermark-logo" style="position: absolute; left: 2%; top: 10%; font-size: 9rem; font-weight: 900; line-height: 0.8; color: transparent; -webkit-text-stroke: 4px #8b5cf6; z-index: 0; pointer-events: none; user-select: none; writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); animation: float-aeos 8s ease-in-out infinite;">
+          AEOS
+        </div>
+        <div class="spotlight-header" style="position: relative; z-index: 1;">
            <span class="status shipped glow">Production Runtime</span>
            <h2>AEOS</h2>
            <p class="tagline">An Autonomous Execution & Orchestration System for intelligent organizations.</p>
@@ -252,6 +261,28 @@
              <a href="aeos.html" class="case-study-btn">Read Deep Research Case Study →</a>
              <a href="https://github.com/saichintamani/AEOS" target="_blank" class="github-link">View Source Code →</a>
            </div>
+        </div>
+        <div class="capability-grid" style="margin-top: 40px; border-top: 1px solid var(--line-strong); padding-top: 30px; position: relative; z-index: 1;">
+          <div class="cap-tile tilt">
+            <div class="cap-viz aeos-hk"><div class="phase p1"></div><div class="phase p2"></div><div class="phase p3"></div><div class="phase p4"></div><div class="phase p5"></div><div class="phase p6"></div></div>
+            <div class="cap-title">HyperKernel</div>
+            <div class="cap-label">6-phase governed boot</div>
+          </div>
+          <div class="cap-tile tilt">
+            <div class="cap-viz aeos-raft2"><div class="raft-node leader"></div><div class="raft-beam"></div><div class="raft-node follower"></div><div class="raft-beam"></div><div class="raft-node follower"></div></div>
+            <div class="cap-title">Raft Consensus</div>
+            <div class="cap-label">77ms failover, WAL</div>
+          </div>
+          <div class="cap-tile tilt">
+            <div class="cap-viz aeos-dag"><div class="dag-bar db1"></div><div class="dag-bar db2"></div><div class="dag-bar db3"></div><div class="dag-bar db4"></div></div>
+            <div class="cap-title">DAG Executor</div>
+            <div class="cap-label">15-stage pipeline</div>
+          </div>
+          <div class="cap-tile tilt">
+            <div class="cap-viz aeos-fed"><div class="fed-a"></div><div class="fed-arrow"></div><div class="fed-b"></div></div>
+            <div class="cap-title">Federation</div>
+            <div class="cap-label">ES256 signed-token</div>
+          </div>
         </div>
       </div>
 

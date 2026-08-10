@@ -1902,88 +1902,190 @@ document.addEventListener('keydown', (e) => {
   }
 })();
 
-/* ---------- AEOS Spotlight 3D HyperKernel ---------- */
+/* ---------- AEOS Revolving "A" Logo with Orbital Ring ---------- */
 (function(){
   const mount = document.getElementById('aeos-3d');
   if(!mount || typeof THREE === 'undefined') return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const w = mount.clientWidth || 300, h = mount.clientHeight || 300;
+  let w = mount.clientWidth || 340, h = mount.clientHeight || 340;
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, w/h, 0.1, 100);
-  camera.position.set(0, 0, 7.5);
-  const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+  const camera = new THREE.PerspectiveCamera(38, w/h, 0.1, 100);
+  camera.position.set(0, 0.3, 7);
+  const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true, powerPreference:'high-performance' });
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ReinhardToneMapping;
   mount.appendChild(renderer.domElement);
 
-  const kernel = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(2.0, 2),
-    new THREE.MeshStandardMaterial({ color:0x8b5cf6, wireframe:true, transparent:true, opacity:0.35 })
-  );
-  scene.add(kernel);
-
-  scene.add(new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.6, 1),
-    new THREE.MeshBasicMaterial({ color:0x22d3ee, wireframe:true, transparent:true, opacity:0.1 })
-  ));
-
-  const agentColors = [0x8b5cf6, 0x22d3ee, 0x10b981, 0xf59e0b, 0xec4899, 0x6366f1];
-  const agents = agentColors.map((c, i) => {
-    const mesh = new THREE.Mesh(
-      new THREE.SphereGeometry(0.08, 12, 12),
-      new THREE.MeshBasicMaterial({ color: c })
-    );
-    scene.add(mesh);
-    return { mesh, offset: (i / 6) * Math.PI * 2, speed: 0.4 + i * 0.08, radius: 2.4 + i * 0.15 };
+  /* --- Build the "A" shape from primitives --- */
+  const logoGroup = new THREE.Group();
+  const aMat = new THREE.MeshPhysicalMaterial({
+    color: 0x8b5cf6, metalness: 0.92, roughness: 0.15, clearcoat: 1.0,
+    emissive: 0x6d28d9, emissiveIntensity: 0.35, transparent: true, opacity: 0.95
   });
 
-  const light = new THREE.PointLight(0x8b5cf6, 1.5);
-  light.position.set(5, 4, 6);
-  scene.add(light);
-  scene.add(new THREE.AmbientLight(0x8b5cf6, 0.3));
+  // Left leg of "A"
+  const legGeo = new THREE.BoxGeometry(0.22, 2.8, 0.22);
+  const leftLeg = new THREE.Mesh(legGeo, aMat);
+  leftLeg.position.set(-0.7, 0, 0);
+  leftLeg.rotation.z = 0.18;
+  logoGroup.add(leftLeg);
 
+  // Right leg of "A"
+  const rightLeg = new THREE.Mesh(legGeo, aMat);
+  rightLeg.position.set(0.7, 0, 0);
+  rightLeg.rotation.z = -0.18;
+  logoGroup.add(rightLeg);
+
+  // Crossbar
+  const barGeo = new THREE.BoxGeometry(1.0, 0.18, 0.22);
+  const crossbar = new THREE.Mesh(barGeo, aMat);
+  crossbar.position.set(0, -0.2, 0);
+  logoGroup.add(crossbar);
+
+  // Top apex / peak
+  const peakGeo = new THREE.ConeGeometry(0.35, 0.5, 4);
+  const peak = new THREE.Mesh(peakGeo, aMat);
+  peak.position.set(0, 1.6, 0);
+  peak.rotation.y = Math.PI / 4;
+  logoGroup.add(peak);
+
+  scene.add(logoGroup);
+
+  /* --- Orbital ring (tilted torus) --- */
+  const ringGeo = new THREE.TorusGeometry(2.2, 0.04, 16, 100);
+  const ringMat = new THREE.MeshPhysicalMaterial({
+    color: 0x22d3ee, metalness: 0.9, roughness: 0.1, clearcoat: 1.0,
+    emissive: 0x22d3ee, emissiveIntensity: 0.6, transparent: true, opacity: 0.85
+  });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = Math.PI / 2.8;
+  ring.rotation.z = 0.3;
+  scene.add(ring);
+
+  /* --- Second subtle inner ring --- */
+  const ring2Geo = new THREE.TorusGeometry(1.8, 0.02, 12, 80);
+  const ring2Mat = new THREE.MeshBasicMaterial({
+    color: 0x8b5cf6, transparent: true, opacity: 0.25
+  });
+  const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+  ring2.rotation.x = Math.PI / 3.5;
+  ring2.rotation.z = -0.5;
+  scene.add(ring2);
+
+  /* --- Orbiting glowing sphere on the main ring --- */
+  const orbiterGeo = new THREE.SphereGeometry(0.1, 16, 16);
+  const orbiterMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+  const orbiter = new THREE.Mesh(orbiterGeo, orbiterMat);
+  scene.add(orbiter);
+
+  // Orbiter glow halo
+  const haloGeo = new THREE.SphereGeometry(0.22, 12, 12);
+  const haloMat = new THREE.MeshBasicMaterial({
+    color: 0x22d3ee, transparent: true, opacity: 0.15
+  });
+  const halo = new THREE.Mesh(haloGeo, haloMat);
+  scene.add(halo);
+
+  /* --- "AEOS" text below logo (flat plane with canvas texture) --- */
+  const textCanvas = document.createElement('canvas');
+  textCanvas.width = 512; textCanvas.height = 128;
+  const ctx = textCanvas.getContext('2d');
+  ctx.clearRect(0, 0, 512, 128);
+  ctx.font = 'bold 64px "Space Grotesk", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#22d3ee';
+  ctx.shadowColor = '#22d3ee';
+  ctx.shadowBlur = 20;
+  ctx.fillText('A E O S', 256, 72);
+  ctx.shadowBlur = 0;
+  ctx.font = '18px "JetBrains Mono", monospace';
+  ctx.fillStyle = 'rgba(139,92,246,0.7)';
+  ctx.fillText('AUTONOMOUS EXECUTION & ORCHESTRATION', 256, 110);
+  const textTexture = new THREE.CanvasTexture(textCanvas);
+  const textPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.2, 0.8),
+    new THREE.MeshBasicMaterial({ map: textTexture, transparent: true, side: THREE.DoubleSide })
+  );
+  textPlane.position.set(0, -2.2, 0);
+  scene.add(textPlane);
+
+  /* --- Lighting --- */
+  const mainLight = new THREE.PointLight(0x22d3ee, 2.0);
+  mainLight.position.set(3, 3, 5);
+  scene.add(mainLight);
+
+  const fillLight = new THREE.PointLight(0x8b5cf6, 1.2);
+  fillLight.position.set(-4, 2, 3);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.PointLight(0xffffff, 0.6);
+  rimLight.position.set(0, -3, 5);
+  scene.add(rimLight);
+
+  scene.add(new THREE.AmbientLight(0x8b5cf6, 0.2));
+
+  /* --- Mouse tracking --- */
   let mx = 0, my = 0;
   mount.addEventListener('mousemove', e => {
     const rect = mount.getBoundingClientRect();
-    mx = ((e.clientX - rect.left) / w - 0.5);
-    my = ((e.clientY - rect.top) / h - 0.5);
+    mx = ((e.clientX - rect.left) / rect.width - 0.5);
+    my = ((e.clientY - rect.top) / rect.height - 0.5);
   });
   mount.addEventListener('mouseleave', () => { mx = 0; my = 0; });
 
+  /* --- Responsive resize --- */
   function resize(){
     if(!mount) return;
-    const nw = mount.clientWidth || 300, nh = mount.clientHeight || 300;
-    camera.aspect = nw/nh; camera.updateProjectionMatrix();
-    renderer.setSize(nw, nh);
+    w = mount.clientWidth || 340; h = mount.clientHeight || 340;
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
   }
   window.addEventListener('resize', resize);
-  
-  // Also observe size changes directly (useful for CSS flex/grid layouts)
-  if(window.ResizeObserver) {
-    new ResizeObserver(resize).observe(mount);
-  }
+  if(window.ResizeObserver) new ResizeObserver(resize).observe(mount);
 
+  /* --- Animation loop --- */
   let t = 0;
   function animate(){
-    t += 0.01;
-    kernel.rotation.y += reduced ? 0 : 0.003;
-    kernel.rotation.x += reduced ? 0 : 0.001;
+    t += 0.008;
 
-    agents.forEach(a => {
-      const angle = t * a.speed + a.offset;
-      a.mesh.position.set(
-        Math.cos(angle) * a.radius,
-        Math.sin(angle * 0.7) * 0.6,
-        Math.sin(angle) * a.radius
-      );
-    });
+    // Slowly revolve the A
+    logoGroup.rotation.y += reduced ? 0 : 0.004;
+    logoGroup.rotation.x = Math.sin(t * 0.5) * 0.05;
 
-    light.intensity = 1.5 + Math.sin(t * 2) * 0.5;
-    camera.position.x += (mx * 2.5 - camera.position.x) * 0.05;
-    camera.position.y += (-my * 2.5 - camera.position.y) * 0.05;
-    camera.lookAt(0, 0, 0);
-    
+    // Rotate the rings
+    ring.rotation.y += reduced ? 0 : 0.006;
+    ring2.rotation.y -= reduced ? 0 : 0.003;
+
+    // Orbiter travels along the main ring path
+    const orbAngle = t * 1.8;
+    const orbR = 2.2;
+    const orbX = Math.cos(orbAngle) * orbR;
+    const orbZ = Math.sin(orbAngle) * orbR;
+    // Apply the ring's tilt
+    const tiltX = Math.PI / 2.8;
+    const orbY = orbZ * Math.sin(tiltX);
+    const orbZt = orbZ * Math.cos(tiltX);
+    orbiter.position.set(orbX, orbY, orbZt);
+    halo.position.copy(orbiter.position);
+    halo.material.opacity = 0.1 + Math.sin(t * 4) * 0.08;
+
+    // Pulsing emissive on the A
+    aMat.emissiveIntensity = 0.3 + Math.sin(t * 2) * 0.15;
+
+    // Pulsing ring glow
+    ringMat.emissiveIntensity = 0.5 + Math.sin(t * 3) * 0.2;
+
+    // Dynamic light pulsing
+    mainLight.intensity = 2.0 + Math.sin(t * 2.5) * 0.6;
+    fillLight.intensity = 1.2 + Math.cos(t * 1.8) * 0.4;
+
+    // Mouse parallax
+    camera.position.x += (mx * 3 - camera.position.x) * 0.04;
+    camera.position.y += (0.3 - my * 2.5 - camera.position.y) * 0.04;
+    camera.lookAt(0, -0.3, 0);
+
     renderer.render(scene, camera);
     if(!reduced) requestAnimationFrame(animate);
   }
