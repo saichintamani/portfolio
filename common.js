@@ -2124,52 +2124,62 @@ document.addEventListener('keydown', (e) => {
 
   // The verified node (center)
   const centerNode = new THREE.Mesh(
-    new THREE.SphereGeometry(0.8, 32, 32),
+    new THREE.SphereGeometry(0.4, 32, 32),
     nodeMaterial
   );
+  centerNode.position.set(-1.7, -1.3, 0.6);
   group.add(centerNode);
 
-  // Chevron Paths Material (Evidence Paths)
-  const pathMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0xf59e0b,
-    emissive: 0xf59e0b,
-    emissiveIntensity: 0.3,
-    transparent: true,
-    opacity: 0.6,
-    metalness: 0.5,
-    roughness: 0.1,
-    clearcoat: 1.0,
-    side: THREE.DoubleSide
-  });
+  // Chevron Paths Extrusion Settings
+  const extrudeSettings = { depth: 0.4, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.05, bevelThickness: 0.05 };
 
-  // Recreate the three chevron-like paths converging
-  const createChevron = (scale, zOffset, rotationZ) => {
-    const shape = new THREE.Shape();
-    shape.moveTo(-1, 0.5);
-    shape.lineTo(1, 0.5);
-    shape.lineTo(2, -0.5);
-    shape.lineTo(-1, -0.5);
-    shape.lineTo(-2, 0.5);
-    
-    const extrudeSettings = { depth: 0.2, bevelEnabled: true, bevelSegments: 2, steps: 2, bevelSize: 0.05, bevelThickness: 0.05 };
-    const geometry = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-    geometry.center();
-    
-    const mesh = new THREE.Mesh(geometry, pathMaterial.clone());
-    mesh.material.opacity = scale * 0.5 + 0.2; // Different opacities
-    mesh.scale.set(scale, scale, scale);
-    mesh.position.set(0, 0, zOffset);
-    mesh.rotation.z = rotationZ;
+  // Path Materials for layered effect
+  const pathMaterial1 = new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.2, transparent: true, opacity: 0.45, metalness: 0.6, roughness: 0.1, clearcoat: 1.0, side: THREE.DoubleSide });
+  const pathMaterial2 = new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.4, transparent: true, opacity: 0.75, metalness: 0.6, roughness: 0.1, clearcoat: 1.0, side: THREE.DoubleSide });
+  const pathMaterial3 = new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, emissive: 0xf59e0b, emissiveIntensity: 0.6, metalness: 0.7, roughness: 0.1, clearcoat: 1.0, side: THREE.DoubleSide });
+
+  // Path 1 (Top / Back Layer)
+  const shape1 = new THREE.Shape();
+  shape1.moveTo(-2.4, 2.0); shape1.lineTo(-0.2, 2.0); shape1.lineTo(0.8, 1.0); shape1.lineTo(-1.4, 1.0); shape1.lineTo(-2.4, 2.0);
+  const mesh1 = new THREE.Mesh(new THREE.ExtrudeGeometry(shape1, extrudeSettings), pathMaterial1);
+  mesh1.position.z = -1.2;
+  group.add(mesh1);
+
+  // Path 2 (Middle Layer)
+  const shape2 = new THREE.Shape();
+  shape2.moveTo(-1.4, 0.6); shape2.lineTo(0.8, 0.6); shape2.lineTo(1.8, -0.4); shape2.lineTo(-0.4, -0.4); shape2.lineTo(-1.4, 0.6);
+  const mesh2 = new THREE.Mesh(new THREE.ExtrudeGeometry(shape2, extrudeSettings), pathMaterial2);
+  mesh2.position.z = -0.6;
+  group.add(mesh2);
+
+  // Path 3 (Bottom / Forward Layer)
+  const shape3 = new THREE.Shape();
+  shape3.moveTo(-0.4, -0.8); shape3.lineTo(1.8, -0.8); shape3.lineTo(2.4, -1.4); shape3.lineTo(1.8, -2.0); shape3.lineTo(0.8, -2.0); shape3.lineTo(-0.4, -0.8);
+  const mesh3 = new THREE.Mesh(new THREE.ExtrudeGeometry(shape3, extrudeSettings), pathMaterial3);
+  mesh3.position.z = 0;
+  group.add(mesh3);
+
+  // Glowing Interconnections
+  const lineMaterial = new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xf8fafc, emissiveIntensity: 2.0, transparent: true, opacity: 0.8 });
+  const createLine = (x1, y1, z1, x2, y2, z2) => {
+    const dx = x2 - x1, dy = y2 - y1, dz = z2 - z1;
+    const length = Math.sqrt(dx*dx + dy*dy + dz*dz);
+    const geom = new THREE.CylinderGeometry(0.04, 0.04, length, 8);
+    geom.rotateX(Math.PI / 2);
+    const mesh = new THREE.Mesh(geom, lineMaterial);
+    mesh.position.set((x1+x2)/2, (y1+y2)/2, (z1+z2)/2);
+    mesh.lookAt(x2, y2, z2);
     return mesh;
   };
 
-  const path1 = createChevron(1.5, -2, Math.PI / 4);
-  const path2 = createChevron(1.2, -1, Math.PI / 4);
-  const path3 = createChevron(0.9, 0, Math.PI / 4);
-  
-  group.add(path1);
-  group.add(path2);
-  group.add(path3);
+  // Bind the paths together as per the SVG
+  group.add(createLine(-1.3, -1.15, 0.5, -0.4, -0.8, 0.2));
+  group.add(createLine(0.8, -0.4, 0.0, 0.65, -0.9, -0.4));
+  group.add(createLine(-0.3, 0.7, -0.6, -0.2, 1.0, -1.0));
+
+  // Center and scale the composition
+  group.position.set(0, 0.2, 0); 
+  group.scale.setScalar(1.2);
 
   // Lights
   const light = new THREE.PointLight(0xf59e0b, 2);
